@@ -289,7 +289,7 @@ function KeysList({
                 {k.lastVerifiedAt ? (
                   <span
                     className={
-                      k.lastVerifyOk ? "text-green-500" : "text-red-500"
+                      k.lastVerifyOk ? "text-[var(--good)]" : "text-[var(--bad)]"
                     }
                   >
                     {k.lastVerifyOk ? "ok" : k.lastVerifyError.slice(0, 40)}
@@ -301,7 +301,7 @@ function KeysList({
               <td className="py-2">
                 {k.active && k.lastVerifiedAt && !k.lastVerifyOk && (
                   <span
-                    className="mr-1 inline-block h-2 w-2 rounded-full bg-amber-400"
+                    className="mr-1 inline-block h-2 w-2 rounded-full bg-[var(--warn)]"
                     aria-label="active key failed verification"
                   />
                 )}
@@ -330,7 +330,7 @@ function KeysList({
               <td className="py-2 text-right">
                 <button
                   onClick={() => onDelete(k.id)}
-                  className="text-xs text-red-400 hover:underline"
+                  className="text-xs text-[var(--bad)] hover:underline"
                 >
                   delete
                 </button>
@@ -502,7 +502,7 @@ function BudgetsSection({
                   <td className="py-2 text-right">
                     <button
                       onClick={() => onDelete(b.id)}
-                      className="text-xs text-red-400 hover:underline"
+                      className="text-xs text-[var(--bad)] hover:underline"
                     >
                       delete
                     </button>
@@ -642,7 +642,7 @@ function RetentionSection() {
         <button
           onClick={vm.savePolicy}
           disabled={view.saving}
-          className="rounded-md bg-[var(--accent)] px-3 py-1.5 text-sm text-[#06070c] disabled:opacity-50"
+          className="rounded-md bg-[var(--accent)] px-3 py-1.5 text-sm text-[var(--on-accent)] disabled:opacity-50"
         >
           {view.saving ? "Saving..." : "Save policy"}
         </button>

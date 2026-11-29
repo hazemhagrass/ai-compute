@@ -201,11 +201,11 @@ export default function LogsPanel({
                     <span className="font-medium">{e.modelLabel}</span>
                     <span className="text-[var(--fg-dim)]">{e.providerName}</span>
                     {e.taskLabel && (
-                      <span className="rounded bg-[var(--panel-2)] px-1.5 py-0.5 text-[10px] text-[var(--fg-dim)]">
+                      <span className="rounded bg-[var(--panel-2)] px-1.5 py-0.5 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
                         {e.taskLabel}
                       </span>
                     )}
-                    <span className="rounded bg-[var(--panel-2)] px-1.5 py-0.5 text-[10px] text-[var(--fg-dim)]">
+                    <span className="rounded bg-[var(--panel-2)] px-1.5 py-0.5 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
                       {e.source}
                     </span>
                     <span className="flex-1" />
@@ -222,7 +222,7 @@ export default function LogsPanel({
                   <p className="mt-1.5 line-clamp-1 text-xs text-[var(--fg-muted)]">
                     {e.prompt || "(no prompt)"}
                   </p>
-                  <p className="mt-0.5 line-clamp-1 text-[11px] text-[var(--fg-dim)]">
+                  <p className="mt-0.5 line-clamp-1 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
                     → {e.ok ? e.response || "(empty answer)" : e.error}
                   </p>
                 </button>
@@ -270,7 +270,7 @@ function LogDetail({
 }) {
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-auto bg-black/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-auto bg-[var(--overlay)] p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
@@ -280,7 +280,7 @@ function LogDetail({
         <header className="flex items-start justify-between gap-4 border-b border-[var(--border-soft)] px-5 py-4">
           <div>
             <h3 className="text-sm font-semibold">{e.modelLabel}</h3>
-            <p className="mt-0.5 font-mono text-[11px] text-[var(--fg-dim)]">
+            <p className="mt-0.5 font-mono text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
               {e.providerName} · {e.modelId} · {e.ts}
             </p>
           </div>
@@ -301,7 +301,7 @@ function LogDetail({
 
         {e.contextWindow > 0 && (
           <div className="border-b border-[var(--border-soft)] px-5 py-4">
-            <div className="mb-1.5 flex justify-between text-[11px] text-[var(--fg-muted)]">
+            <div className="mb-1.5 flex justify-between text-[length:var(--text-2xs)] text-[var(--fg-muted)]">
               <span>Context used</span>
               <span className="font-mono">
                 {fmtNum(e.totalTokens)} / {fmtNum(e.contextWindow)} ({fmtPct(e.contextFill)})
@@ -335,7 +335,7 @@ function LogDetail({
             <Block title="Error" text={e.error} tone="bad" />
           )}
           {e.estimated && (
-            <p className="text-[11px] text-[var(--warn)]">
+            <p className="text-[length:var(--text-2xs)] text-[var(--warn)]">
               Token counts estimated — this provider returned no usage block.
             </p>
           )}
@@ -365,7 +365,7 @@ function Metric({
 }) {
   return (
     <div>
-      <div className="text-[10px] uppercase tracking-wider text-[var(--fg-dim)]">
+      <div className="text-[length:var(--text-2xs)] uppercase tracking-wider text-[var(--fg-dim)]">
         {label}
       </div>
       <div
@@ -391,11 +391,11 @@ function Block({
 }) {
   return (
     <div>
-      <h4 className="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
+      <h4 className="mb-1.5 text-[length:var(--text-2xs)] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
         {title}
       </h4>
       <pre
-        className="whitespace-pre-wrap break-words rounded-lg border border-[var(--border-soft)] bg-[var(--panel-2)]/50 px-3.5 py-3 font-mono text-[11px] leading-relaxed"
+        className="whitespace-pre-wrap break-words rounded-lg border border-[var(--border-soft)] bg-[var(--panel-2)]/50 px-3.5 py-3 font-mono text-[length:var(--text-2xs)] leading-relaxed"
         style={{
           color: tone === "bad" ? "var(--bad)" : muted ? "var(--fg-dim)" : "var(--fg)",
         }}

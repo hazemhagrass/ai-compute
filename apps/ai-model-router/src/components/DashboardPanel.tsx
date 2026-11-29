@@ -97,7 +97,7 @@ function DailyTable({ rows }: { rows: Analytics["daily"] }) {
               <td className="px-3 py-2 text-right">{fmtNum(r.calls)}</td>
               <td className="px-3 py-2 text-right">{fmtNum(r.totalTokens)}</td>
               <td className="px-3 py-2 text-right">{fmtUsd(r.costUsd)}</td>
-              <td className={`px-3 py-2 text-right ${r.errors > 0 ? "text-red-400" : ""}`}>{r.errors}</td>
+              <td className={`px-3 py-2 text-right ${r.errors > 0 ? "text-[var(--bad)]" : ""}`}>{r.errors}</td>
             </tr>
           ))}
         </tbody>
@@ -188,7 +188,7 @@ export default function DashboardPanel({ initial }: { initial: Analytics | null 
               disabled={loading}
               className={`rounded-md px-3 py-1 transition-colors ${
                 days === d
-                  ? "bg-[var(--accent)] text-[#06070c]"
+                  ? "bg-[var(--accent)] text-[var(--on-accent)]"
                   : "hover:bg-[var(--panel-2)]"
               } ${loading ? "opacity-60" : ""}`}
             >
@@ -199,7 +199,7 @@ export default function DashboardPanel({ initial }: { initial: Analytics | null 
       </div>
 
       {error && (
-        <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+        <div className="rounded-lg border border-[var(--bad)]/40 bg-[var(--bad)]/10 px-4 py-3 text-sm text-[var(--bad)]">
           {error}
         </div>
       )}
@@ -232,7 +232,7 @@ function Stat({ label, value, tone }: { label: string; value: string; tone?: "ok
   return (
     <div className="rounded-xl border border-[var(--border)] bg-[var(--panel)]/40 p-4">
       <div className="text-xs uppercase tracking-wide text-[var(--fg-muted)]">{label}</div>
-      <div className={`mt-1 text-2xl font-semibold ${tone === "warn" ? "text-amber-400" : ""}`}>{value}</div>
+      <div className={`mt-1 text-2xl font-semibold ${tone === "warn" ? "text-[var(--warn)]" : ""}`}>{value}</div>
     </div>
   );
 }

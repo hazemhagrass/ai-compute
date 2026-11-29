@@ -214,10 +214,10 @@ function UsageBreakdown({ data, days }: { data: Analytics; days: number }) {
                       {fmtUsd(p.costUsd)}
                     </span>
                   </div>
-                  <p className="mt-1 line-clamp-2 text-[11px] text-[var(--fg-dim)]">
+                  <p className="mt-1 line-clamp-2 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
                     {p.preview || "(no prompt text)"}
                   </p>
-                  <p className="mt-1 font-mono text-[10px] text-[var(--fg-dim)]">
+                  <p className="mt-1 font-mono text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
                     {fmtNum(p.totalTokens)} tokens · {p.ts}
                   </p>
                 </li>
@@ -251,7 +251,7 @@ function RangePicker({
             onClick={() => setDays(r.days)}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               days === r.days
-                ? "bg-[var(--accent)] text-[#06070c]"
+                ? "bg-[var(--accent)] text-[var(--on-accent)]"
                 : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
             }`}
           >
@@ -380,7 +380,7 @@ function ReconciliationSection({
       <button
         onClick={run}
         disabled={busy}
-        className="mt-3 rounded-md bg-[var(--accent)] px-3 py-1.5 text-sm text-[#06070c] disabled:opacity-50"
+        className="mt-3 rounded-md bg-[var(--accent)] px-3 py-1.5 text-sm text-[var(--on-accent)] disabled:opacity-50"
       >
         {busy ? "Reconciling…" : "Reconcile"}
       </button>
@@ -497,7 +497,7 @@ function RecommendationHistory({
             >
               <div className="flex items-baseline justify-between gap-3">
                 <span className="font-medium">{r.taskLabel || r.taskSlug || "(ad-hoc)"}</span>
-                <span className="font-mono text-[10px] text-[var(--fg-dim)]">{r.ts}</span>
+                <span className="font-mono text-[length:var(--text-2xs)] text-[var(--fg-dim)]">{r.ts}</span>
               </div>
               <p className="mt-1 line-clamp-1 text-[var(--fg-dim)]">
                 {r.prompt || "(no prompt text)"}

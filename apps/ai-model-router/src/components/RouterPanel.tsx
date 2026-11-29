@@ -62,11 +62,11 @@ export default function RouterPanel({
                 onClick={() => vm.setMode(k)}
                 className={`flex-1 rounded-md px-3 py-2 font-medium transition-colors ${
                   view.isPreset && k === "preset"
-                    ? "bg-[var(--accent)] text-[#06070c]"
+                    ? "bg-[var(--accent)] text-[var(--on-accent)]"
                     : view.isDescribe && k === "describe"
-                      ? "bg-[var(--accent)] text-[#06070c]"
+                      ? "bg-[var(--accent)] text-[var(--on-accent)]"
                       : view.isManual && k === "manual"
-                        ? "bg-[var(--accent)] text-[#06070c]"
+                        ? "bg-[var(--accent)] text-[var(--on-accent)]"
                         : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
                 }`}
               >
@@ -90,12 +90,12 @@ export default function RouterPanel({
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-sm font-medium">{t.label}</span>
                     {t.pinnedModelId && (
-                      <span className="rounded-full bg-[var(--warn)]/15 px-2 py-0.5 text-[10px] text-[var(--warn)]">
+                      <span className="rounded-full bg-[var(--warn)]/15 px-2 py-0.5 text-[length:var(--text-2xs)] text-[var(--warn)]">
                         pinned
                       </span>
                     )}
                   </div>
-                  <p className="mt-0.5 line-clamp-2 text-[11px] text-[var(--fg-dim)]">
+                  <p className="mt-0.5 line-clamp-2 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
                     {t.description}
                   </p>
                 </button>
@@ -115,12 +115,12 @@ export default function RouterPanel({
 
           {view.isManual && (
             <div className="max-h-[20rem] space-y-2.5 overflow-auto pr-1">
-              <p className="text-[11px] text-[var(--fg-dim)]">
+              <p className="text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
                 Set your own priorities. 0 = ignore, 5 = critical.
               </p>
               {AXES.map((axis) => (
                 <label key={axis} className="block">
-                  <div className="flex items-center justify-between text-[11px]">
+                  <div className="flex items-center justify-between text-[length:var(--text-2xs)]">
                     <span className="capitalize">
                       {axis.replace(/([A-Z])/g, " $1").toLowerCase()}
                     </span>
@@ -196,7 +196,7 @@ export default function RouterPanel({
                     <button
                       key={p.id}
                       onClick={() => vm.toggleProvider(p.id)}
-                      className={`rounded-full border px-2.5 py-1 text-[11px] transition-colors ${
+                      className={`rounded-full border px-2.5 py-1 text-[length:var(--text-2xs)] transition-colors ${
                         on
                           ? "border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--accent)]"
                           : "border-[var(--border)] text-[var(--fg-dim)] hover:text-[var(--fg)]"
@@ -214,11 +214,11 @@ export default function RouterPanel({
         <button
           onClick={vm.run}
           disabled={view.busy}
-          className="w-full rounded-xl bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] px-4 py-3.5 text-sm font-semibold text-[#06070c] transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="w-full rounded-xl bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] px-4 py-3.5 text-sm font-semibold text-[var(--on-accent)] transition-opacity hover:opacity-90 disabled:opacity-50"
         >
           {view.busy ? "Routing…" : "Recommend a model"}
         </button>
-        <p className="text-center text-[11px] text-[var(--fg-dim)]">
+        <p className="text-center text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
           {enabledModels} models across {providers.length} providers
         </p>
       </div>
@@ -326,7 +326,7 @@ function ExclusionsCard({ report }: { report: ExclusionReport }) {
                 <span className="text-[var(--fg-dim)]">{isOpen ? "hide" : "show"}</span>
               </button>
               {isOpen && (
-                <ul className="space-y-1.5 border-t border-[var(--border-soft)] px-3 py-2 text-[11px]">
+                <ul className="space-y-1.5 border-t border-[var(--border-soft)] px-3 py-2 text-[length:var(--text-2xs)]">
                   {g.modelIds.map((id) => {
                     const candidate = excludedById.get(id);
                     if (!candidate) return null;
@@ -386,7 +386,7 @@ function ResultRow({
             <span
               className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-bold ${
                 rank === 1
-                  ? "bg-[var(--accent)] text-[#06070c]"
+                  ? "bg-[var(--accent)] text-[var(--on-accent)]"
                   : "bg-[var(--panel-2)] text-[var(--fg-dim)]"
               }`}
             >
@@ -394,12 +394,12 @@ function ResultRow({
             </span>
             <h4 className="truncate text-sm font-semibold">{m.label}</h4>
             {scored.pinned && (
-              <span className="rounded-full bg-[var(--warn)]/15 px-2 py-0.5 text-[10px] text-[var(--warn)]">
+              <span className="rounded-full bg-[var(--warn)]/15 px-2 py-0.5 text-[length:var(--text-2xs)] text-[var(--warn)]">
                 pinned
               </span>
             )}
           </div>
-          <p className="mt-1 font-mono text-[11px] text-[var(--fg-dim)]">
+          <p className="mt-1 font-mono text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
             {m.providerName} · {m.modelId}
           </p>
         </div>
@@ -408,7 +408,7 @@ function ResultRow({
           <div className="font-mono text-lg font-semibold tabular-nums text-[var(--accent)]">
             {scored.score.toFixed(1)}
           </div>
-          <div className="text-[10px] uppercase tracking-wider text-[var(--fg-dim)]">
+          <div className="text-[length:var(--text-2xs)] uppercase tracking-wider text-[var(--fg-dim)]">
             score
           </div>
         </div>
@@ -421,7 +421,7 @@ function ResultRow({
         />
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px]">
+      <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[length:var(--text-2xs)]">
         {scored.reasons.slice(0, 5).map((r) => (
           <span
             key={r}
@@ -432,7 +432,7 @@ function ResultRow({
         ))}
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-3 text-[11px] text-[var(--fg-dim)]">
+      <div className="mt-3 flex flex-wrap items-center gap-3 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
         <span>{fmtNum(m.contextWindow)} ctx</span>
         <span>
           in {fmtUsd(m.inputCost)} / out {fmtUsd(m.outputCost)} per 1M
@@ -458,7 +458,7 @@ function ResultRow({
       </div>
 
       {open && (
-        <table className="mt-3 w-full text-[11px]">
+        <table className="mt-3 w-full text-[length:var(--text-2xs)]">
           <thead className="text-[var(--fg-dim)]">
             <tr className="text-left">
               <th className="pb-1 font-normal">axis</th>

@@ -53,9 +53,9 @@ describe("budgetStatusTone", () => {
   });
 
   it("uses distinct colors per severity", () => {
-    expect(budgetStatusTone("exceeded").cls).toContain("red");
-    expect(budgetStatusTone("warning").cls).toContain("amber");
-    expect(budgetStatusTone("ok").cls).toContain("green");
+    expect(budgetStatusTone("exceeded").cls).toContain("var(--bad)");
+    expect(budgetStatusTone("warning").cls).toContain("var(--warn)");
+    expect(budgetStatusTone("ok").cls).toContain("var(--good)");
     expect(budgetStatusTone("paused").cls).toContain("--fg-dim");
   });
 });

@@ -37,17 +37,17 @@ export function budgetStatusTone(
 ): { cls: string; label: string } {
   if (status === "exceeded")
     return {
-      cls: "rounded bg-red-500/20 px-2 py-0.5 text-xs text-red-400",
+      cls: "rounded bg-[var(--bad)]/20 px-2 py-0.5 text-xs text-[var(--bad)]",
       label: status,
     };
   if (status === "warning")
     return {
-      cls: "rounded bg-amber-500/20 px-2 py-0.5 text-xs text-amber-400",
+      cls: "rounded bg-[var(--warn)]/20 px-2 py-0.5 text-xs text-[var(--warn)]",
       label: status,
     };
   if (status === "ok")
     return {
-      cls: "rounded bg-green-500/15 px-2 py-0.5 text-xs text-green-500",
+      cls: "rounded bg-[var(--good)]/15 px-2 py-0.5 text-xs text-[var(--good)]",
       label: status,
     };
   return {

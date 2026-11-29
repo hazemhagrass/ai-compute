@@ -333,7 +333,7 @@ A11y fixes in this branch: `fix/AICOMPUTE-24-design-a11y-quick-fixes` (`08d68b7`
 
 All colours are CSS variables in `src/app/globals.css :root`. Components reference them as Tailwind arbitrary values, for example `bg-[var(--panel)]`, `text-[var(--fg-dim)]`, `border-[var(--border)]`, often with an opacity modifier (`bg-[var(--panel)]/80`, `bg-[var(--bad)]/10`, `border-[var(--bad)]/40`). This is the house pattern: 718 uses.
 
-`@theme inline` also maps Tailwind colour names: `bg` to `--bg`, `panel` to `--panel`, `panel2` to `--panel-2`, `line` to `--border`, `fg`, `muted` to `--fg-muted`, `dim` to `--fg-dim`, `accent`, `accent2` to `--accent-2`, `good`, `warn`, `bad`. These generate classes such as `bg-panel` or `text-dim`, but no component uses them today (0 uses). Note the names differ: the CSS variable is `--accent-2`, the Tailwind colour is `accent2`. There is no CSS variable `--accent2`.
+`@theme inline` maps only the two font families. The former Tailwind colour aliases (`bg-panel`, `text-dim`, `accent2` and the rest) had 0 uses, so they were deleted; the house pattern is the single `var(--token)` namespace. See M10.
 
 Surfaces
 - **bg (#07080c)** `--bg`: page background on `html, body`; also the scrollbar thumb border.
@@ -344,7 +344,7 @@ Surfaces
 Lines
 - **border (#212738)** `--border`: default border colour (`* { border-color: var(--border) }`), card and input borders, scrollbar thumb.
 - **border-soft (#1a1f2e)** `--border-soft`: dividers inside cards (card header rule), stat borders, chart grid lines.
-- Scrollbar thumb hover uses the raw value `#2d364d` (not a token, see M3).
+- **border-hover (#2d364d)** `--border-hover`: scrollbar thumb hover. Contrast is 1.54:1 on `--panel` and 1.66:1 on `--bg`; the hover state is intentionally subtle, below the 3:1 non-text threshold. See M3.
 
 Text
 - **fg (#e8ecf5)** `--fg`: primary text and numbers.
@@ -357,7 +357,7 @@ Accent and status
 - **good (#3ddc97)** `--good`: success, healthy, second chart series.
 - **warn (#ffb45c)** `--warn`: warnings, budget badges.
 - **bad (#ff6b7e)** `--bad`: errors, destructive actions, unread count dot.
-- **Text on accent (#06070c)**: `--on-accent` is defined at `globals.css:14` and used by 4 declarations in SettingsPanel; everywhere else the literal is repeated (34 uses of `text-[#06070c]`, plus `text-[#06070c]/70` for the active tab hint). See M1.
+- **on-accent (#06070c)** `--on-accent`: text and icons on an accent fill. All accent text now uses `var(--on-accent)` (0 raw literals); contrast on accent is 6.55:1. See M1.
 
 Charts
 - **chart-1 to chart-8** `--chart-1` ... `--chart-8`: categorical series palette, exposed in JS as `CHART_COLORS` in `ui.tsx` and applied through inline `style` (`stroke`, `background`). chart-1 to chart-5 equal accent, accent-2, good, warn, bad; chart-6 `#4fd6e8`, chart-7 `#ffd76c`, chart-8 `#ff8ac4` are chart-only.
@@ -371,7 +371,7 @@ Families
 - **Geist Mono** (`--font-geist-mono`, Tailwind `font-mono`): numbers, money, ids, model ids, timestamps, code and keys (93 uses), usually with `tabular-nums` (16 uses).
 - Both are loaded with `next/font/google`, subset `latin`, variable font. `<html>` has `antialiased`. No other fonts, no Arabic font.
 
-Scale in use (Tailwind v4 defaults plus three pixel sizes)
+Scale in use (four steps: 11, 12, 14 and 24px)
 
 | Class | Size / line height | Uses | Role |
 |---|---|---|---|
@@ -381,15 +381,13 @@ Scale in use (Tailwind v4 defaults plus three pixel sizes)
 | `text-sm` | 14px / 20px | 131 | Default body, inputs, buttons, tab labels |
 | `text-sm font-semibold tracking-tight` | 14px | | `Card` title (h3) |
 | `text-xs` | 12px / 16px | 111 | Secondary text, tables, small buttons, legends |
-| `text-[11px]` | 11px | 63 | Caps labels (`uppercase tracking-wider`), stat sub-lines, mono meta |
-| `text-[10px]` | 10px | 26 | Tab hints, axis labels, tooltips, badges |
-| `text-[9px]` | 9px | 1 | Notification count |
+| `text-[length:var(--text-2xs)]` | 11px | 90 | Caps labels (`uppercase tracking-wider`), stat sub-lines, mono meta, tab hints, axis labels, tooltips, badges, notification count |
 
 Weights: 400 default, `font-medium` (500) for labels and list names, `font-semibold` (600) for titles, values and primary buttons (60 + 60 weight classes). No `text-base`, no `text-3xl` or larger. `text-base` is not used: body copy is 14px.
 
-Caps label pattern: `text-[11px] font-medium uppercase tracking-wider text-[var(--fg-dim)]` (form labels, `Stat` label). 38 `uppercase` uses, 20 `tracking-wider`.
+Caps label pattern: `text-[length:var(--text-2xs)] font-medium uppercase tracking-wider text-[var(--fg-dim)]` (form labels, `Stat` label). 38 `uppercase` uses, 20 `tracking-wider`.
 
-Rules: numbers that are compared (money, tokens, percentages) use `font-mono tabular-nums`. Format them with `fmtUsd`, `fmtNum`, `fmtPct` from `ui.tsx`. The pixel sizes have no named token in `globals.css`; 90 uses, 9px and 10px included (M6).
+Rules: numbers that are compared (money, tokens, percentages) use `font-mono tabular-nums`. Format them with `fmtUsd`, `fmtNum`, `fmtPct` from `ui.tsx`. The 9/10/11px sizes collapse to `--text-2xs: 0.6875rem` (11px); raw pixel font sizes are 0 and guarded by `check-design-tokens.sh` (M6).
 
 ## Layout
 
@@ -592,7 +590,9 @@ Shared Beinno basics (logo use, promo videos in English and Egyptian Arabic) app
 
 ## Known mismatches
 
-Code versus this spec, measured on `main` at `da5d79d` (2026-11-29), 144 source files, tests excluded. Severity: **Blocker** breaks a user task, an AA criterion or the visual system; **Friction** costs every user or every contributor time; **Polish** is cheap consistency work. Each row has one Plane ticket in `AI Compute` (plane.beinno.com) unless marked evidence-only: M1 AICOMPUTE-34, M2a AICOMPUTE-22, M2b AICOMPUTE-45, M3 AICOMPUTE-23, M4 AICOMPUTE-24, M5 AICOMPUTE-25, M6 AICOMPUTE-26, M7 AICOMPUTE-27, M8 AICOMPUTE-28, M9 AICOMPUTE-29, M10 AICOMPUTE-30, M11 AICOMPUTE-31. M12 is evidence only and M13 is folded into M10. Ids were confirmed against Plane by `beinno-plane`, not guessed.
+Code versus this spec, measured on `main` at `da5d79d` (2026-11-29), 144 source files, tests excluded. Severity: **Blocker** breaks a user task, an AA criterion or the visual system; **Friction** costs every user or every contributor time; **Polish** is cheap consistency work. Each row has one Plane ticket in `AI Compute` (plane.beinno.com) unless marked evidence-only: M1 AICOMPUTE-34, M2a AICOMPUTE-22, M2b AICOMPUTE-45, M3 AICOMPUTE-23, M4 AICOMPUTE-24, M5 AICOMPUTE-25, M6 AICOMPUTE-26, M7 AICOMPUTE-27, M8 AICOMPUTE-28, M9 AICOMPUTE-29, M10 AICOMPUTE-30, M11 AICOMPUTE-31. M12 is evidence only and M13 remains open. Ids were confirmed against Plane by `beinno-plane`, not guessed.
+
+Status on `chore/AICOMPUTE-design-wave2`, after merging `origin/main` `d708cc6` (which carries PR #206 and AICOMPUTE-45): wave 2 fixes M1, M2a, M3, M6 and M10 outright, and lands the M5 primitives whose adoption is complete for `Field` and `inputCls` (the other primitives are in place for adoption panel by panel, which is the "over time" the row asks for). Their rows below keep the `main` baseline for traceability. M2b is fixed by AICOMPUTE-45 on `main` (`d708cc6`) and M4, M7, M8 and M9 by PR #206 (`52c124f`). M11 is not started.
 
 | ID | Severity | Mismatch | Where (file:line) | Proposed fix | Plane |
 |---|---|---|---|---|---|
@@ -609,9 +609,9 @@ Code versus this spec, measured on `main` at `da5d79d` (2026-11-29), 144 source 
 | M10 | Friction | `@theme inline` aliases (`bg-panel`, `text-dim`, `accent2`...) are defined and unused (0 uses) while code uses `bg-[var(--...)]`: two naming systems for one palette | `globals.css:29-43` | Pick one pattern (keep `var()` as the house style, or migrate) | AICOMPUTE-30 |
 | M11 | Blocker | Accessibility semantics: count bubble white on bad 2.74:1; input borders 1.25:1; tabs without tab roles; log dialog without role, Escape or focus trap; toasts without live region; 19 `aria-label` overall | `AppShell.tsx`, `LogsPanel.tsx:267`, all forms | Fix per item, in the order listed | AICOMPUTE-31 |
 | M12 | Polish | Screenshots cover 1280x900 OS dark LTR only; 390px, light theme and Arabic RTL were never captured because no light theme or RTL support exists | `docs/screenshots/01` to `06` | Capture 390px once mobile review is in scope | evidence-only |
-| M13 | Polish | `--bg-soft` is defined and unused | `globals.css:5` | Use or remove | folded into M10 (pending) |
+| M13 | Polish | `--bg-soft` is defined and unused | `globals.css:5` | Use or remove | still open: kept on purpose, `design-a11y.test.ts:63` asserts contrast on it |
 
-Totals: 14 rows. Fixed: M4, M7, M8, M9 (`08d68b7`, PR #206) and M2b (AICOMPUTE-45, this branch). Still open: 1 Blocker (M11), 4 Friction (M2a, M5, M6, M10), 4 Polish (M1, M3, M12, M13). Their Plane tickets stay open until the fix lands on `main`.
+Totals: 14 rows. Fixed on `main` once this branch lands: M1, M2a, M2b, M3, M4, M5, M6, M7, M8, M9, M10 (M2b by AICOMPUTE-45 `d708cc6`, M4/M7/M8/M9 by PR #206 `52c124f`, the rest by wave 2). Still open: 1 Blocker (M11), the evidence-only M12, and M13, where `--bg-soft` is kept on purpose because the contrast suite asserts on it. Their Plane tickets stay open until the fix lands on `main`.
 
 Linter result, run from the repo root on this file on 2026-11-29 (`npx -y @google/design.md@0.4.0 lint apps/ai-model-router/DESIGN.md`): **0 errors, 2 warnings, 1 info**; it was 8 warnings while `fg-dim` was still #5c657d.
 

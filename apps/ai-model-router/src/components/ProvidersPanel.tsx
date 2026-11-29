@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { api } from "./store";
-import { Card, Empty } from "./ui";
+import { Card, Empty, Field, inputCls } from "./ui";
 import type { AuthType, Provider, ProviderKind } from "@/lib/types";
 
 const KINDS: { value: ProviderKind; label: string }[] = [
@@ -118,7 +118,7 @@ export default function ProvidersPanel({
         />
         <button
           onClick={() => setEditingId("new")}
-          className="rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[#06070c] hover:opacity-90"
+          className="rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:opacity-90"
         >
           + Add provider
         </button>
@@ -215,15 +215,15 @@ function ProviderCard({
               style={{ background: kindColor }}
             />
             <h3 className="truncate text-sm font-semibold">{p.name}</h3>
-            <span className="rounded-md bg-[var(--panel-2)] px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-[var(--fg-dim)]">
+            <span className="rounded-md bg-[var(--panel-2)] px-1.5 py-0.5 text-[length:var(--text-2xs)] uppercase tracking-wide text-[var(--fg-dim)]">
               {p.kind}
             </span>
           </div>
-          <p className="mt-1 truncate font-mono text-[11px] text-[var(--fg-dim)]">
+          <p className="mt-1 truncate font-mono text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
             {p.baseUrl}
           </p>
         </div>
-        <label className="flex shrink-0 cursor-pointer items-center gap-2 text-[11px] text-[var(--fg-dim)]">
+        <label className="flex shrink-0 cursor-pointer items-center gap-2 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
           <input
             type="checkbox"
             checked={p.enabled}
@@ -234,7 +234,7 @@ function ProviderCard({
         </label>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-[length:var(--text-2xs)]">
         {p.authType === "none" ? (
           <span className="rounded-md bg-[var(--good)]/12 px-2 py-1 text-[var(--good)]">
             no auth needed
@@ -255,7 +255,7 @@ function ProviderCard({
 
       {test && (
         <div
-          className={`mt-3 rounded-lg px-3 py-2 text-[11px] ${
+          className={`mt-3 rounded-lg px-3 py-2 text-[length:var(--text-2xs)] ${
             test.status === "ok"
               ? "bg-[var(--good)]/10 text-[var(--good)]"
               : test.status === "fail"
@@ -478,7 +478,7 @@ function ProviderForm({
               disabled={form.clearKey}
             />
             {provider?.hasKey && (
-              <label className="mt-2 flex items-center gap-2 text-[11px] text-[var(--fg-muted)]">
+              <label className="mt-2 flex items-center gap-2 text-[length:var(--text-2xs)] text-[var(--fg-muted)]">
                 <input
                   type="checkbox"
                   checked={form.clearKey}
@@ -509,7 +509,7 @@ function ProviderForm({
         <button
           onClick={save}
           disabled={saving}
-          className="rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[#06070c] hover:opacity-90 disabled:opacity-50"
+          className="rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:opacity-90 disabled:opacity-50"
         >
           {saving ? "Saving…" : "Save provider"}
         </button>
@@ -521,31 +521,6 @@ function ProviderForm({
         </button>
       </div>
     </Card>
-  );
-}
-
-export const inputCls =
-  "w-full rounded-lg border border-[var(--border)] bg-[var(--panel-2)]/60 px-3 py-2 text-sm placeholder:text-[var(--fg-dim)] focus:border-[var(--accent)] disabled:opacity-40";
-
-export function Field({
-  label,
-  hint,
-  className = "",
-  children,
-}: {
-  label: string;
-  hint?: string;
-  className?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <label className={`block ${className}`}>
-      <span className="text-[11px] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
-        {label}
-      </span>
-      <div className="mt-1.5">{children}</div>
-      {hint && <p className="mt-1 text-[11px] text-[var(--fg-dim)]">{hint}</p>}
-    </label>
   );
 }
 
@@ -635,7 +610,7 @@ function ImportButton({
         }}
       />
       {summary && (
-        <span className="rounded-md bg-[var(--good)]/12 px-2 py-1 text-[11px] text-[var(--good)]">
+        <span className="rounded-md bg-[var(--good)]/12 px-2 py-1 text-[length:var(--text-2xs)] text-[var(--good)]">
           providers +{summary.providers.inserted}/{summary.providers.updated} · models +
           {summary.models.inserted}/{summary.models.updated} · tasks +{summary.tasks.inserted}/
           {summary.tasks.updated}
