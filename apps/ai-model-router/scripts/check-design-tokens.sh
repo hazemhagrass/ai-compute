@@ -11,8 +11,11 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-# Baselines lowered by AICOMPUTE-45 after ComparePanel and PlaygroundPanel moved
-# to tokens (hex: 34, all #06070c; off-palette: 10). Lower only, never raise.
+# Measured on fix/AICOMPUTE-45-dark-variants after merging origin/main 52c124f:
+# hex 34 (all #06070c; main's a11y fixes had already taken it from 37, where the
+# previous baseline was measured), off-palette 10 (AICOMPUTE-45 removed the 71 in
+# ComparePanel 33 + PlaygroundPanel 38, leaving DashboardPanel 4, SettingsPanel 4,
+# AppShell 1, LogsPanel 1). Lower only, never raise.
 HEX_BASELINE=34
 OFF_PALETTE_BASELINE=10
 
