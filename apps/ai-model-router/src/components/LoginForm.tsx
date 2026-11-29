@@ -62,7 +62,7 @@ export default function LoginForm({ configured }: { configured: boolean }) {
           className="mt-6 space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--panel)]/80 p-6"
         >
           <label className="block">
-            <span className="text-[11px] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
+            <span className="text-[length:var(--text-2xs)] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
               Password
             </span>
             <input
@@ -78,7 +78,7 @@ export default function LoginForm({ configured }: { configured: boolean }) {
           {isSetup && (
             <>
               <label className="block">
-                <span className="text-[11px] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
+                <span className="text-[length:var(--text-2xs)] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
                   Confirm password
                 </span>
                 <input
@@ -89,7 +89,7 @@ export default function LoginForm({ configured }: { configured: boolean }) {
                   className="mt-1.5 w-full rounded-lg border border-[var(--border)] bg-[var(--panel-2)]/60 px-3 py-2.5 text-sm outline-none focus:border-[var(--accent)]"
                 />
               </label>
-              <p className="text-[11px] text-[var(--fg-dim)]">
+              <p className="text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
                 At least 12 characters. There is no recovery: if you lose it, delete
                 the auth row from the database to reset.
               </p>

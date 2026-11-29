@@ -83,7 +83,7 @@ export function Stat({
   }[tone];
   return (
     <div className="rounded-xl border border-[var(--border-soft)] bg-[var(--panel-2)]/60 px-4 py-3">
-      <div className="text-[11px] uppercase tracking-wider text-[var(--fg-dim)]">
+      <div className="text-[length:var(--text-2xs)] uppercase tracking-wider text-[var(--fg-dim)]">
         {label}
       </div>
       <div
@@ -92,7 +92,7 @@ export function Stat({
       >
         {value}
       </div>
-      {sub && <div className="mt-0.5 text-[11px] text-[var(--fg-muted)]">{sub}</div>}
+      {sub && <div className="mt-0.5 text-[length:var(--text-2xs)] text-[var(--fg-muted)]">{sub}</div>}
     </div>
   );
 }
@@ -179,7 +179,7 @@ export function Donut({
               x="50%"
               y="60%"
               textAnchor="middle"
-              className="fill-[var(--fg-dim)] text-[10px] uppercase tracking-wider"
+              className="fill-[var(--fg-dim)] text-[length:var(--text-2xs)] uppercase tracking-wider"
             >
               {centerLabel}
             </text>
@@ -348,7 +348,7 @@ export function AreaChart({
         ))}
       </svg>
 
-      <div className="mt-1 flex justify-between text-[10px] text-[var(--fg-dim)]">
+      <div className="mt-1 flex justify-between text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
         <span>{points[0].label}</span>
         <span>{points[points.length - 1].label}</span>
       </div>
@@ -383,7 +383,7 @@ export function HourHistogram({
                 opacity: calls ? 1 : 0.5,
               }}
             >
-              <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded-md border border-[var(--border)] bg-[var(--panel-2)] px-2 py-1 text-[10px] group-hover:block">
+              <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded-md border border-[var(--border)] bg-[var(--panel-2)] px-2 py-1 text-[length:var(--text-2xs)] group-hover:block">
                 {String(hour).padStart(2, "0")}:00 — {calls} calls ·{" "}
                 {fmtUsd(d?.costUsd ?? 0)}
               </span>
@@ -391,7 +391,7 @@ export function HourHistogram({
           );
         })}
       </div>
-      <div className="mt-1.5 flex justify-between text-[10px] text-[var(--fg-dim)]">
+      <div className="mt-1.5 flex justify-between text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
         <span>00h</span>
         <span>06h</span>
         <span>12h</span>

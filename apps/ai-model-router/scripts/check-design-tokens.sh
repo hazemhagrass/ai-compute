@@ -1,23 +1,25 @@
 #!/usr/bin/env bash
 # Design-token ratchet for apps/ai-model-router (see DESIGN.md).
 #
-# Counts raw hex colours and off-palette Tailwind colour classes in
-# src/**/*.tsx (test files excluded). Fails when a count rises above its
-# committed baseline. When you remove violations, lower the baseline in the
-# same commit so the ratchet keeps the gain.
+# Counts raw hex colours, off-palette Tailwind colour classes and raw pixel
+# font sizes in src/**/*.tsx (test files excluded). Fails when a count rises
+# above its committed baseline. When you remove violations, lower the baseline
+# in the same commit so the ratchet keeps the gain.
 #
 # Run from apps/ai-model-router: pnpm lint:design
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-# Baselines lowered by AICOMPUTE-34 and AICOMPUTE-22 (hex: 0; off-palette: 0).
+# Baselines lowered by AICOMPUTE-34, -22 and -26 (all zero).
 # Lower only, never raise.
 HEX_BASELINE=0
 OFF_PALETTE_BASELINE=0
+PIXEL_TEXT_BASELINE=0
 
 HEX_RE='#[0-9a-fA-F]{3,8}\b'
 OFF_PALETTE_RE='\b(text|bg|border|ring)-(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|white|black)(-[0-9]{2,3})?(/[0-9]+)?\b'
+PIXEL_TEXT_RE='text-\[[0-9]+px\]'
 
 # grep exits 1 for "no match" (fine) and 2+ for a real error (unreadable file,
 # bad pattern). Only the first is tolerated, so a broken scan cannot pass.
@@ -32,6 +34,7 @@ scan() {
 
 hex_hits="$(scan "$HEX_RE")"
 off_hits="$(scan "$OFF_PALETTE_RE")"
+pixel_text_hits="$(scan "$PIXEL_TEXT_RE")"
 
 count() {
   if [ -z "$1" ]; then echo 0; else printf '%s\n' "$1" | wc -l | tr -d ' '; fi
@@ -39,9 +42,11 @@ count() {
 
 hex_count="$(count "$hex_hits")"
 off_count="$(count "$off_hits")"
+pixel_text_count="$(count "$pixel_text_hits")"
 
 echo "raw hex colours:        $hex_count (baseline $HEX_BASELINE)"
 echo "off-palette Tailwind:   $off_count (baseline $OFF_PALETTE_BASELINE)"
+echo "raw pixel font sizes:   $pixel_text_count (baseline $PIXEL_TEXT_BASELINE)"
 
 status=0
 if [ "$hex_count" -gt "$HEX_BASELINE" ]; then
@@ -54,9 +59,14 @@ if [ "$off_count" -gt "$OFF_PALETTE_BASELINE" ]; then
   printf '%s\n' "$off_hits"
   status=1
 fi
+if [ "$pixel_text_count" -gt "$PIXEL_TEXT_BASELINE" ]; then
+  echo "::error::raw pixel font sizes rose from $PIXEL_TEXT_BASELINE to $pixel_text_count. Use the text scale instead:"
+  printf '%s\n' "$pixel_text_hits"
+  status=1
+fi
 
 if [ "$status" -eq 0 ]; then
-  if [ "$hex_count" -lt "$HEX_BASELINE" ] || [ "$off_count" -lt "$OFF_PALETTE_BASELINE" ]; then
+  if [ "$hex_count" -lt "$HEX_BASELINE" ] || [ "$off_count" -lt "$OFF_PALETTE_BASELINE" ] || [ "$pixel_text_count" -lt "$PIXEL_TEXT_BASELINE" ]; then
     echo "Counts are below baseline: lower the baselines in scripts/check-design-tokens.sh to lock in the gain."
   fi
   echo "design tokens: ok"

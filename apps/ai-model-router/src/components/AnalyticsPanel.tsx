@@ -214,10 +214,10 @@ function UsageBreakdown({ data, days }: { data: Analytics; days: number }) {
                       {fmtUsd(p.costUsd)}
                     </span>
                   </div>
-                  <p className="mt-1 line-clamp-2 text-[11px] text-[var(--fg-dim)]">
+                  <p className="mt-1 line-clamp-2 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
                     {p.preview || "(no prompt text)"}
                   </p>
-                  <p className="mt-1 font-mono text-[10px] text-[var(--fg-dim)]">
+                  <p className="mt-1 font-mono text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
                     {fmtNum(p.totalTokens)} tokens · {p.ts}
                   </p>
                 </li>
@@ -497,7 +497,7 @@ function RecommendationHistory({
             >
               <div className="flex items-baseline justify-between gap-3">
                 <span className="font-medium">{r.taskLabel || r.taskSlug || "(ad-hoc)"}</span>
-                <span className="font-mono text-[10px] text-[var(--fg-dim)]">{r.ts}</span>
+                <span className="font-mono text-[length:var(--text-2xs)] text-[var(--fg-dim)]">{r.ts}</span>
               </div>
               <p className="mt-1 line-clamp-1 text-[var(--fg-dim)]">
                 {r.prompt || "(no prompt text)"}

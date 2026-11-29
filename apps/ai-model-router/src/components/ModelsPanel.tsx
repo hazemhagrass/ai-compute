@@ -298,7 +298,7 @@ export default function ModelsPanel({
                   >
                     <td className="px-2 py-2.5">
                       <div className="font-medium">{m.label}</div>
-                      <div className="font-mono text-[10px] text-[var(--fg-dim)]">
+                      <div className="font-mono text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
                         {m.modelId}
                       </div>
                     </td>
@@ -321,7 +321,7 @@ export default function ModelsPanel({
                         {FEATURES.filter(([k]) => m.features[k]).map(([k]) => (
                           <span
                             key={k}
-                            className="rounded bg-[var(--panel-2)] px-1.5 py-0.5 text-[10px] text-[var(--fg-dim)]"
+                            className="rounded bg-[var(--panel-2)] px-1.5 py-0.5 text-[length:var(--text-2xs)] text-[var(--fg-dim)]"
                           >
                             {k}
                           </span>
@@ -603,7 +603,7 @@ function ModelForm({
 
       <div className="mt-5 grid gap-5 md:grid-cols-2">
         <div>
-          <h4 className="mb-3 text-[11px] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
+          <h4 className="mb-3 text-[length:var(--text-2xs)] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
             Headline scores
           </h4>
           <div className="space-y-3">
@@ -617,7 +617,7 @@ function ModelForm({
             ))}
           </div>
 
-          <h4 className="mb-3 mt-5 text-[11px] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
+          <h4 className="mb-3 mt-5 text-[length:var(--text-2xs)] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
             Capabilities
           </h4>
           <div className="flex flex-wrap gap-2">
@@ -638,7 +638,7 @@ function ModelForm({
         </div>
 
         <div>
-          <h4 className="mb-3 text-[11px] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
+          <h4 className="mb-3 text-[length:var(--text-2xs)] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
             Per-skill scores (0 = unknown, falls back to quality)
           </h4>
           <div className="max-h-[18rem] space-y-2 overflow-auto pr-1">
@@ -702,7 +702,7 @@ function Slider({
 }) {
   return (
     <label className="block">
-      <div className="flex items-center justify-between text-[11px]">
+      <div className="flex items-center justify-between text-[length:var(--text-2xs)]">
         <span className="capitalize">{label.replace(/([A-Z])/g, " $1").toLowerCase()}</span>
         <span className="font-mono tabular-nums text-[var(--fg-dim)]">{value}</span>
       </div>

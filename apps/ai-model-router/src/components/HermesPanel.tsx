@@ -282,7 +282,7 @@ export default function HermesPanel({
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-3">
-        <label className="text-[11px] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
+        <label className="text-[length:var(--text-2xs)] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
           Profile
         </label>
         {profiles.length > 0 && (
@@ -319,7 +319,7 @@ export default function HermesPanel({
         )}
 
         {activeProfile && (
-          <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--fg-dim)]">
+          <div className="flex flex-wrap items-center gap-2 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
             <span className="rounded-md bg-[var(--panel-2)] px-2 py-1">
               {activeProfile.providerCount} provider{activeProfile.providerCount === 1 ? "" : "s"}
             </span>
@@ -636,7 +636,7 @@ function TestProviderButton({ profileId, providerId }: { profileId: string; prov
       </button>
       {state === "done" && result && (
         <span
-          className={`rounded-md px-2 py-1 text-[11px] ${
+          className={`rounded-md px-2 py-1 text-[length:var(--text-2xs)] ${
             result.notTestable
               ? "bg-[var(--panel-2)] text-[var(--fg-dim)]"
               : result.ok
@@ -748,25 +748,25 @@ function ProvidersTab({
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="truncate text-sm font-semibold">{p.name}</h3>
-                    <span className="rounded-md bg-[var(--panel-2)] px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-[var(--fg-dim)]">
+                    <span className="rounded-md bg-[var(--panel-2)] px-1.5 py-0.5 text-[length:var(--text-2xs)] uppercase tracking-wide text-[var(--fg-dim)]">
                       {p.catalogId}
                     </span>
                     {p.isDefault && (
-                      <span className="rounded-md bg-[var(--accent)]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent)]">
+                      <span className="rounded-md bg-[var(--accent)]/15 px-1.5 py-0.5 text-[length:var(--text-2xs)] font-semibold text-[var(--accent)]">
                         default
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 truncate font-mono text-[11px] text-[var(--fg-dim)]">
+                  <p className="mt-1 truncate font-mono text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
                     {p.baseUrl || "(no base URL — provider-managed)"}
                   </p>
                   {p.defaultModel && (
-                    <p className="mt-0.5 font-mono text-[11px] text-[var(--fg-dim)]">model: {p.defaultModel}</p>
+                    <p className="mt-0.5 font-mono text-[length:var(--text-2xs)] text-[var(--fg-dim)]">model: {p.defaultModel}</p>
                   )}
                 </div>
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-[length:var(--text-2xs)]">
                 {p.authType === "none" ? (
                   <span className="rounded-md bg-[var(--good)]/12 px-2 py-1 text-[var(--good)]">no auth needed</span>
                 ) : p.hasKey ? (
@@ -986,7 +986,7 @@ function ProviderForm({
             disabled={form.clearKey}
           />
           {provider?.hasKey && (
-            <label className="mt-2 flex items-center gap-2 text-[11px] text-[var(--fg-muted)]">
+            <label className="mt-2 flex items-center gap-2 text-[length:var(--text-2xs)] text-[var(--fg-muted)]">
               <input
                 type="checkbox"
                 checked={form.clearKey}
@@ -1074,7 +1074,7 @@ function DeleteTierConfirm({
 
   return (
     <Card title={`Delete tier: ${name}`} className="border-[var(--bad)]/40">
-      <p className="mb-2 text-[11px] text-[var(--fg-dim)]">
+      <p className="mb-2 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
         This is the diff deleting &quot;{name}&quot; will write to config.yaml.
       </p>
       <DryRunDiff diff={preview.diff} valid={preview.valid} warnings={preview.warnings} />
@@ -1189,7 +1189,7 @@ function CopyRouterPanel({
 
   return (
     <Card title="Copy router into this profile" className="border-[var(--accent)]/40">
-      <p className="mb-3 text-[11px] text-[var(--fg-dim)]">
+      <p className="mb-3 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
         Copies only the tier_router block from a profile or preset, replacing this profile&apos;s router after you
         confirm the diff. .env files, API keys and provider secrets are never copied.
       </p>
@@ -1328,7 +1328,7 @@ function RouterTab({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="text-sm font-semibold">Tier router</h3>
-            <p className="mt-1 text-[11px] text-[var(--fg-dim)]">
+            <p className="mt-1 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
               When enabled, each turn is classified into a tier and routed to that tier&apos;s model pool instead of
               always using the profile&apos;s default model.
             </p>
@@ -1463,7 +1463,7 @@ function RouterTab({
       )}
 
       <Card title="Classifier pool" >
-        <p className="mb-3 text-[11px] text-[var(--fg-dim)]">
+        <p className="mb-3 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
           Small/cheap models used only to decide which tier a turn belongs to — never used to answer the turn
           itself.
         </p>
@@ -1493,7 +1493,7 @@ function RouterTab({
       </Card>
 
       <Card title="SystemOne pre-classifier">
-        <p className="mb-3 text-[11px] text-[var(--fg-dim)]">
+        <p className="mb-3 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
           Optional local decision models consulted before the classifier pool. If they disagree, time out, or fall
           below the confidence floor, the turn falls through to the classifier pool.
         </p>
@@ -1509,7 +1509,7 @@ function RouterTab({
       </Card>
 
       <Card title="Task routes">
-        <p className="mb-3 text-[11px] text-[var(--fg-dim)]">
+        <p className="mb-3 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
           Force a specific task/subtype straight to a tier, bypassing the classifier (e.g. task
           <code className="mx-1 font-mono">plan</code>, subtype <code className="mx-1 font-mono">easy</code> →
           tier <code className="mx-1 font-mono">plan</code>).
@@ -1577,11 +1577,11 @@ function TierCard({
         <div className="flex items-center gap-2">
           <h3 className="text-sm font-semibold">{name}</h3>
           {isDefault && (
-            <span className="rounded-md bg-[var(--accent)]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent)]">
+            <span className="rounded-md bg-[var(--accent)]/15 px-1.5 py-0.5 text-[length:var(--text-2xs)] font-semibold text-[var(--accent)]">
               default
             </span>
           )}
-          <span className="rounded-md bg-[var(--panel-2)] px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-[var(--fg-dim)]">
+          <span className="rounded-md bg-[var(--panel-2)] px-1.5 py-0.5 text-[length:var(--text-2xs)] uppercase tracking-wide text-[var(--fg-dim)]">
             {tier.mode ?? "priority"}
           </span>
         </div>
@@ -1591,7 +1591,7 @@ function TierCard({
       <RefList label="Fallback" refs={tier.fallback} />
 
       {tier.escalate_to && (
-        <p className="mt-2 text-[11px] text-[var(--fg-dim)]">
+        <p className="mt-2 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
           Escalates to tier: <span className="font-mono text-[var(--accent-2)]">{tier.escalate_to}</span>
         </p>
       )}
@@ -1617,19 +1617,19 @@ function TierCard({
 function RefList({ label, refs }: { label: string; refs: ModelRef[] }) {
   if (refs.length === 0) {
     return (
-      <p className="mt-3 text-[11px] text-[var(--fg-dim)]">
+      <p className="mt-3 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
         {label}: <span className="italic">empty</span>
       </p>
     );
   }
   return (
     <div className="mt-3">
-      <p className="text-[10px] font-medium uppercase tracking-wider text-[var(--fg-dim)]">{label}</p>
+      <p className="text-[length:var(--text-2xs)] font-medium uppercase tracking-wider text-[var(--fg-dim)]">{label}</p>
       <div className="mt-1 flex flex-wrap gap-1.5">
         {refs.map((r, i) => (
           <span
             key={`${r.provider}/${r.model}/${i}`}
-            className="rounded-md bg-[var(--panel-2)] px-2 py-1 font-mono text-[11px]"
+            className="rounded-md bg-[var(--panel-2)] px-2 py-1 font-mono text-[length:var(--text-2xs)]"
           >
             {r.provider}/{r.model}
           </span>
@@ -1685,7 +1685,7 @@ function ModelRefListEditor({
                 role="group"
                 aria-label={`Row ${i + 1}: ${r.provider}/${r.model}`}
                 aria-describedby={describedBy || undefined}
-                className="flex items-center gap-1.5 rounded-md bg-[var(--panel-2)] px-2 py-1 font-mono text-[11px]"
+                className="flex items-center gap-1.5 rounded-md bg-[var(--panel-2)] px-2 py-1 font-mono text-[length:var(--text-2xs)]"
               >
                 {r.provider}/{r.model}
                 <button
@@ -1700,7 +1700,7 @@ function ModelRefListEditor({
                 <span
                   key={k}
                   id={`${uid}-row-${i}-msg-${k}`}
-                  className={`max-w-[16rem] text-[10px] ${m.cls}`}
+                  className={`max-w-[16rem] text-[length:var(--text-2xs)] ${m.cls}`}
                 >
                   {m.text}
                 </span>
@@ -1754,7 +1754,7 @@ function DryRunDiff({
       <p
         role="status"
         aria-live="polite"
-        className={`text-[10px] font-medium uppercase tracking-wider ${
+        className={`text-[length:var(--text-2xs)] font-medium uppercase tracking-wider ${
           valid ? "text-[var(--fg-dim)]" : "text-[var(--bad)]"
         }`}
       >
@@ -1763,7 +1763,7 @@ function DryRunDiff({
       {warnings.length > 0 && (
         <ul className="mt-1 space-y-0.5">
           {warnings.map((w, i) => (
-            <li key={`${w.tier}-${w.index}-${w.field}-${i}`} className="text-[10px] text-[var(--warn)]">
+            <li key={`${w.tier}-${w.index}-${w.field}-${i}`} className="text-[length:var(--text-2xs)] text-[var(--warn)]">
               Warning: {w.message} (saving is still allowed)
             </li>
           ))}
@@ -1771,7 +1771,7 @@ function DryRunDiff({
       )}
       <pre
         aria-label="Proposed changes to config.yaml"
-        className="mt-1 max-h-64 overflow-auto rounded-lg border border-[var(--border)] bg-[var(--panel-2)] p-3 font-mono text-[11px] leading-relaxed"
+        className="mt-1 max-h-64 overflow-auto rounded-lg border border-[var(--border)] bg-[var(--panel-2)] p-3 font-mono text-[length:var(--text-2xs)] leading-relaxed"
       >
         {diff}
       </pre>
@@ -2561,7 +2561,7 @@ function FallbackAliasesTab({
   return (
     <div className="grid gap-4 xl:grid-cols-2">
       <Card title="Global fallback chain">
-        <p className="mb-3 text-[11px] text-[var(--fg-dim)]">
+        <p className="mb-3 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
           Used when a provider call fails outside the tier router (or by a tier with no fallback of its own).
           Order is the failover order.
         </p>
@@ -2582,7 +2582,7 @@ function FallbackAliasesTab({
       </Card>
 
       <Card title="Model aliases">
-        <p className="mb-3 text-[11px] text-[var(--fg-dim)]">
+        <p className="mb-3 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
           Friendly names resolvable via <code className="font-mono">/model &lt;alias&gt;</code> or as{" "}
           <code className="font-mono">model.default</code>, instead of a raw provider/model pair.
         </p>
@@ -2810,7 +2810,7 @@ function ApproxBadge() {
   return (
     <span
       title="Window derived from logged failures: approximate, not the router's exact deadline"
-      className="ml-1 rounded bg-[var(--panel-2)] px-1 py-0.5 text-[10px] whitespace-nowrap text-[var(--fg-dim)]"
+      className="ml-1 rounded bg-[var(--panel-2)] px-1 py-0.5 text-[length:var(--text-2xs)] whitespace-nowrap text-[var(--fg-dim)]"
     >
       approx
     </span>
@@ -2886,7 +2886,7 @@ function RouterLiveTab({
         title="Live tier router"
         subtitle={`Read-only status of the running router. As of ${fmtClock(live.generated_at)}, refreshed every 10s.`}
         action={
-          <div className="flex flex-wrap items-center gap-2 text-[11px]">
+          <div className="flex flex-wrap items-center gap-2 text-[length:var(--text-2xs)]">
             {live.source === "state" ? (
               <span className="rounded-md bg-[var(--good)]/12 px-2 py-1 text-[var(--good)]">
                 source: state file (exact)
@@ -2913,7 +2913,7 @@ function RouterLiveTab({
         ) : (
           <div className="space-y-5">
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
+              <p className="text-[length:var(--text-2xs)] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
                 Restore primary
               </p>
               {live.restore.last_event === undefined ? (
@@ -2943,7 +2943,7 @@ function RouterLiveTab({
             </div>
 
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
+              <p className="text-[length:var(--text-2xs)] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
                 Cooling pool entries ({live.cooldowns.length})
               </p>
               {live.cooldowns.length === 0 ? (
@@ -2984,7 +2984,7 @@ function RouterLiveTab({
             </div>
 
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
+              <p className="text-[length:var(--text-2xs)] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
                 Last tier decisions
               </p>
               {live.decisions.length === 0 ? (
@@ -3016,7 +3016,7 @@ function RouterLiveTab({
                           <td className="py-2 pr-3 font-mono">
                             {d.model ? `${d.model} via ${d.provider || "unknown"}` : "—"}
                             {d.switched === false && (
-                              <span className="ml-1 rounded bg-[var(--panel-2)] px-1 py-0.5 text-[10px] text-[var(--fg-dim)]">
+                              <span className="ml-1 rounded bg-[var(--panel-2)] px-1 py-0.5 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
                                 already on target
                               </span>
                             )}
@@ -3030,7 +3030,7 @@ function RouterLiveTab({
             </div>
 
             {live.warnings.length > 0 && (
-              <div className="space-y-1 text-[11px] text-[var(--fg-dim)]">
+              <div className="space-y-1 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
                 {live.warnings.map((w, i) => (
                   <p key={i}>Note: {w}</p>
                 ))}
@@ -3063,15 +3063,15 @@ function UsageTab({ usage }: { usage: ProfileUsageSummary | null }) {
     <div className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-3">
         <Card>
-          <p className="text-[11px] uppercase tracking-wider text-[var(--fg-dim)]">API calls</p>
+          <p className="text-[length:var(--text-2xs)] uppercase tracking-wider text-[var(--fg-dim)]">API calls</p>
           <p className="mt-1 text-2xl font-semibold">{fmtNum(usage.totalCalls)}</p>
         </Card>
         <Card>
-          <p className="text-[11px] uppercase tracking-wider text-[var(--fg-dim)]">Tokens</p>
+          <p className="text-[length:var(--text-2xs)] uppercase tracking-wider text-[var(--fg-dim)]">Tokens</p>
           <p className="mt-1 text-2xl font-semibold">{fmtNum(usage.totalTokens)}</p>
         </Card>
         <Card>
-          <p className="text-[11px] uppercase tracking-wider text-[var(--fg-dim)]">Est. cost</p>
+          <p className="text-[length:var(--text-2xs)] uppercase tracking-wider text-[var(--fg-dim)]">Est. cost</p>
           <p className="mt-1 text-2xl font-semibold">{fmtUsd(usage.totalCostUsd)}</p>
         </Card>
       </div>
@@ -3103,7 +3103,7 @@ function UsageTab({ usage }: { usage: ProfileUsageSummary | null }) {
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-[11px] text-[var(--fg-dim)]">
+        <p className="mt-2 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
           Cost is Hermes&apos;s own estimate/actual figure per call — exact for providers with billing APIs, best-effort
           elsewhere (e.g. many local runs price at $0).
         </p>
