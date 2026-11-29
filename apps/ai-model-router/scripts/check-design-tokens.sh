@@ -21,7 +21,10 @@ HEX_BASELINE=0
 OFF_PALETTE_BASELINE=0
 PIXEL_TEXT_BASELINE=0
 
-HEX_RE='#[0-9a-fA-F]{3,8}\b'
+# Raw colours: six or eight digit hex anywhere, plus three or four digit
+# shorthand only inside a Tailwind arbitrary value (bg-[#fff]). The narrow
+# shorthand rule keeps issue references such as (#156) in comments out.
+HEX_RE='#[0-9a-fA-F]{6,8}\b|\[#[0-9a-fA-F]{3,4}\]'
 OFF_PALETTE_RE='\b(text|bg|border|ring)-(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|white|black)(-[0-9]{2,3})?(/[0-9]+)?\b'
 # Any numeric font size, in either Tailwind form: text-[10px] and
 # text-[length:10px], with fractional values, and rem/em/pt as well as px.
@@ -32,9 +35,12 @@ PIXEL_TEXT_RE='text-\[(length:)?[0-9]+(\.[0-9]+)?(px|rem|em|pt)\]'
 
 # grep exits 1 for "no match" (fine) and 2+ for a real error (unreadable file,
 # bad pattern). Only the first is tolerated, so a broken scan cannot pass.
+# .ts is scanned as well as .tsx: colour classes live in rule modules too
+# (settings.rules.ts), and a guard that only sees .tsx is bypassable by
+# moving one string into a .ts file.
 scan() {
   local rc=0
-  grep -rnoE --include='*.tsx' --exclude='*.test.*' "$1" src || rc=$?
+  grep -rnoE --include='*.ts' --include='*.tsx' --exclude='*.test.*' "$1" src || rc=$?
   if [ "$rc" -gt 1 ]; then
     echo "::error::grep failed (exit $rc) while scanning src for $1" >&2
     exit "$rc"

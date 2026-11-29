@@ -609,9 +609,9 @@ Status on `chore/AICOMPUTE-design-wave2`, after merging `origin/main` `d708cc6` 
 | M10 | Friction | `@theme inline` aliases (`bg-panel`, `text-dim`, `accent2`...) are defined and unused (0 uses) while code uses `bg-[var(--...)]`: two naming systems for one palette | `globals.css:29-43` | Pick one pattern (keep `var()` as the house style, or migrate) | AICOMPUTE-30 |
 | M11 | Blocker | Accessibility semantics: count bubble white on bad 2.74:1; input borders 1.25:1; tabs without tab roles; log dialog without role, Escape or focus trap; toasts without live region; 19 `aria-label` overall | `AppShell.tsx`, `LogsPanel.tsx:267`, all forms | Fix per item, in the order listed | AICOMPUTE-31 |
 | M12 | Polish | Screenshots cover 1280x900 OS dark LTR only; 390px, light theme and Arabic RTL were never captured because no light theme or RTL support exists | `docs/screenshots/01` to `06` | Capture 390px once mobile review is in scope | evidence-only |
-| M13 | Polish | `--bg-soft` is defined and unused | `globals.css:5` | Use or remove | folded into M10 (pending) |
+| M13 | Polish | `--bg-soft` is defined and unused | `globals.css:5` | Use or remove | still open: kept on purpose, `design-a11y.test.ts:63` asserts contrast on it |
 
-Totals: 14 rows. Fixed on `main` once this branch lands: M1, M2a, M2b, M3, M4, M5, M6, M7, M8, M9, M10 (M2b by AICOMPUTE-45 `d708cc6`, M4/M7/M8/M9 by PR #206 `52c124f`, the rest by wave 2). Still open: 1 Blocker (M11) and the evidence-only M12; M13 is folded into M10. Their Plane tickets stay open until the fix lands on `main`.
+Totals: 14 rows. Fixed on `main` once this branch lands: M1, M2a, M2b, M3, M4, M5, M6, M7, M8, M9, M10 (M2b by AICOMPUTE-45 `d708cc6`, M4/M7/M8/M9 by PR #206 `52c124f`, the rest by wave 2). Still open: 1 Blocker (M11), the evidence-only M12, and M13, where `--bg-soft` is kept on purpose because the contrast suite asserts on it. Their Plane tickets stay open until the fix lands on `main`.
 
 Linter result, run from the repo root on this file on 2026-11-29 (`npx -y @google/design.md@0.4.0 lint apps/ai-model-router/DESIGN.md`): **0 errors, 2 warnings, 1 info**; it was 8 warnings while `fg-dim` was still #5c657d.
 
