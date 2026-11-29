@@ -68,7 +68,7 @@ export function Button({
   variant?: ButtonVariant;
   size?: ButtonSize;
 }) {
-  return <button className={buttonClass({ variant, size, className })} {...props} />;
+  return <button type="button" className={buttonClass({ variant, size, className })} {...props} />;
 }
 
 export const inputCls =
