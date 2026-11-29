@@ -184,42 +184,48 @@ export default function LogsPanel({
             {events.map((e, i) => (
               <li
                 key={e.id}
-                className="amr-in cursor-pointer rounded-xl border border-[var(--border-soft)] px-4 py-3 transition-colors hover:border-[var(--border)] hover:bg-[var(--panel-2)]/40"
+                className="amr-in rounded-xl border border-[var(--border-soft)] transition-colors hover:border-[var(--border)] hover:bg-[var(--panel-2)]/40"
                 style={{ animationDelay: `${i * 20}ms` }}
-                onClick={() => setOpen(e)}
               >
-                <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span
-                    className="h-2 w-2 shrink-0 rounded-full"
-                    style={{ background: e.ok ? "var(--good)" : "var(--bad)" }}
-                  />
-                  <span className="font-medium">{e.modelLabel}</span>
-                  <span className="text-[var(--fg-dim)]">{e.providerName}</span>
-                  {e.taskLabel && (
+                <button
+                  type="button"
+                  onClick={() => setOpen(e)}
+                  aria-label={`Open log details for ${e.modelLabel} at ${e.ts}`}
+                  className="w-full rounded-xl px-4 py-3 text-left"
+                >
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span
+                      className="h-2 w-2 shrink-0 rounded-full"
+                      style={{ background: e.ok ? "var(--good)" : "var(--bad)" }}
+                    />
+                    <span className="font-medium">{e.modelLabel}</span>
+                    <span className="text-[var(--fg-dim)]">{e.providerName}</span>
+                    {e.taskLabel && (
+                      <span className="rounded bg-[var(--panel-2)] px-1.5 py-0.5 text-[10px] text-[var(--fg-dim)]">
+                        {e.taskLabel}
+                      </span>
+                    )}
                     <span className="rounded bg-[var(--panel-2)] px-1.5 py-0.5 text-[10px] text-[var(--fg-dim)]">
-                      {e.taskLabel}
+                      {e.source}
                     </span>
-                  )}
-                  <span className="rounded bg-[var(--panel-2)] px-1.5 py-0.5 text-[10px] text-[var(--fg-dim)]">
-                    {e.source}
-                  </span>
-                  <span className="flex-1" />
-                  <span className="font-mono tabular-nums text-[var(--accent)]">
-                    {fmtUsd(e.costUsd)}
-                  </span>
-                  <span className="font-mono tabular-nums text-[var(--fg-dim)]">
-                    {fmtNum(e.totalTokens)} tok
-                  </span>
-                  <span className="font-mono tabular-nums text-[var(--fg-dim)]">
-                    {e.latencyMs}ms
-                  </span>
-                </div>
-                <p className="mt-1.5 line-clamp-1 text-xs text-[var(--fg-muted)]">
-                  {e.prompt || "(no prompt)"}
-                </p>
-                <p className="mt-0.5 line-clamp-1 text-[11px] text-[var(--fg-dim)]">
-                  → {e.ok ? e.response || "(empty answer)" : e.error}
-                </p>
+                    <span className="flex-1" />
+                    <span className="font-mono tabular-nums text-[var(--accent)]">
+                      {fmtUsd(e.costUsd)}
+                    </span>
+                    <span className="font-mono tabular-nums text-[var(--fg-dim)]">
+                      {fmtNum(e.totalTokens)} tok
+                    </span>
+                    <span className="font-mono tabular-nums text-[var(--fg-dim)]">
+                      {e.latencyMs}ms
+                    </span>
+                  </div>
+                  <p className="mt-1.5 line-clamp-1 text-xs text-[var(--fg-muted)]">
+                    {e.prompt || "(no prompt)"}
+                  </p>
+                  <p className="mt-0.5 line-clamp-1 text-[11px] text-[var(--fg-dim)]">
+                    → {e.ok ? e.response || "(empty answer)" : e.error}
+                  </p>
+                </button>
               </li>
             ))}
           </ul>

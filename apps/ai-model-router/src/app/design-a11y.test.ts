@@ -42,7 +42,17 @@ function contrast(foreground: string, background: string): number {
 
 describe("design accessibility fixes", () => {
   it("uses the defined --accent-2 token, never --accent2", () => {
-    expect(ui).toContain("var(--accent-2)");
+    const histogramStart = ui.indexOf("function HourHistogram(");
+    expect(histogramStart).toBeGreaterThan(-1);
+    const histogramRest = ui.slice(histogramStart + "function HourHistogram(".length);
+    const histogramEnd = histogramRest.search(/\n(?:export )?function /);
+    const histogram =
+      histogramEnd === -1 ? histogramRest : histogramRest.slice(0, histogramEnd);
+
+    expect(histogram).toContain(
+      "linear-gradient(180deg, var(--accent) 0%, var(--accent-2) 100%)",
+    );
+    expect(histogram).not.toContain("var(--accent2)");
     expect(sources.some((source) => source.includes("var(--accent2)"))).toBe(false);
     expect(globals).not.toContain("var(--accent2)");
   });
@@ -71,6 +81,18 @@ describe("design accessibility fixes", () => {
       expect(rule).toContain(selector);
     }
     expect(sources.some((source) => source.includes("outline-none"))).toBe(false);
+  });
+
+  it("guards LogsPanel: no list item owns a click handler", () => {
+    const logsPanel = readFileSync(join(srcDir, "components/LogsPanel.tsx"), "utf8");
+    expect(logsPanel).toContain('type="button"');
+    expect(logsPanel).toContain("aria-label={`Open log details for ");
+
+    for (const source of sources) {
+      for (const match of source.matchAll(/<li\b([^>]*)>/g)) {
+        expect(match[1]).not.toContain("onClick");
+      }
+    }
   });
 
   it("honours prefers-reduced-motion for named animations and transitions", () => {
