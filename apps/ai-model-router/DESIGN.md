@@ -381,7 +381,7 @@ Scale in use (four steps: 11, 12, 14 and 24px)
 | `text-sm` | 14px / 20px | 131 | Default body, inputs, buttons, tab labels |
 | `text-sm font-semibold tracking-tight` | 14px | | `Card` title (h3) |
 | `text-xs` | 12px / 16px | 111 | Secondary text, tables, small buttons, legends |
-| `text-[length:var(--text-2xs)]` | 11px | 90 | Caps labels (`uppercase tracking-wider`), stat sub-lines, mono meta, tab hints, axis labels, tooltips, badges, notification count |
+| `text-[length:var(--text-2xs)]` | 11px | 92 | Caps labels (`uppercase tracking-wider`), stat sub-lines, mono meta, tab hints, axis labels, tooltips, badges, notification count |
 
 Weights: 400 default, `font-medium` (500) for labels and list names, `font-semibold` (600) for titles, values and primary buttons (60 + 60 weight classes). No `text-base`, no `text-3xl` or larger. `text-base` is not used: body copy is 14px.
 
@@ -611,7 +611,7 @@ Status on `chore/AICOMPUTE-design-wave2`, after merging `origin/main` `d708cc6` 
 | M12 | Polish | Screenshots cover 1280x900 OS dark LTR only; 390px, light theme and Arabic RTL were never captured because no light theme or RTL support exists | `docs/screenshots/01` to `06` | Capture 390px once mobile review is in scope | evidence-only |
 | M13 | Polish | `--bg-soft` is defined and unused | `globals.css:5` | Use or remove | still open: kept on purpose, `design-a11y.test.ts:63` asserts contrast on it |
 
-Totals: 14 rows. Fixed on `main` once this branch lands: M1, M2a, M2b, M3, M4, M5, M6, M7, M8, M9, M10 (M2b by AICOMPUTE-45 `d708cc6`, M4/M7/M8/M9 by PR #206 `52c124f`, the rest by wave 2). Still open: 1 Blocker (M11), the evidence-only M12, and M13, where `--bg-soft` is kept on purpose because the contrast suite asserts on it. Their Plane tickets stay open until the fix lands on `main`.
+Totals: 14 rows. Fixed on `main` once this branch lands: M1, M2a, M2b, M3, M4, M6, M7, M8, M9, M10 (M2b by AICOMPUTE-45 `d708cc6`, M4/M7/M8/M9 by PR #206 `52c124f`, the rest by wave 2). Partly met: M5, where the primitives and their tests landed but only `Field` and `inputCls` are adopted, so its ticket stays open until the rest are used panel by panel. Still open: 1 Blocker (M11), the evidence-only M12, and M13, where `--bg-soft` is kept on purpose because the contrast suite asserts on it. Their Plane tickets stay open until the fix lands on `main`.
 
 Linter result, run from the repo root on this file on 2026-11-29 (`npx -y @google/design.md@0.4.0 lint apps/ai-model-router/DESIGN.md`): **0 errors, 2 warnings, 1 info**; it was 8 warnings while `fg-dim` was still #5c657d.
 
