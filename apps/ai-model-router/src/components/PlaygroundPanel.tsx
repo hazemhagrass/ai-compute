@@ -190,13 +190,13 @@ export default function PlaygroundPanel({ models, tasks, onToast }: Props) {
       {budgetBlock && <BudgetBlocked budget={budgetBlock} />}
       {warnPercent !== null && <BudgetWarning percent={warnPercent} />}
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">
+        <h3 className="text-sm font-semibold text-[var(--fg)]">
           Playground: {modelLabel || "pick a model"}
         </h3>
         {thread.length > 0 && (
           <button
             onClick={resetThread}
-            className="text-xs text-zinc-500 underline hover:text-zinc-700 dark:hover:text-zinc-300"
+            className="text-xs text-[var(--fg-muted)] underline hover:text-[var(--fg)]"
           >
             New chat
           </button>
@@ -207,7 +207,7 @@ export default function PlaygroundPanel({ models, tasks, onToast }: Props) {
           aria-label="Model"
           value={modelRowId ?? ""}
           onChange={(e) => pickModel(Number(e.target.value))}
-          className="rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm dark:border-zinc-600 dark:bg-zinc-800"
+          className="rounded-lg border border-[var(--border)] bg-[var(--panel-2)] px-3 py-1.5 text-sm"
         >
           {modelRowId === null && <option value="">Pick a model</option>}
           {enabled.map((m) => (
@@ -220,7 +220,7 @@ export default function PlaygroundPanel({ models, tasks, onToast }: Props) {
           aria-label="Task"
           value={taskSlug}
           onChange={(e) => pickTask(e.target.value)}
-          className="rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm dark:border-zinc-600 dark:bg-zinc-800"
+          className="rounded-lg border border-[var(--border)] bg-[var(--panel-2)] px-3 py-1.5 text-sm"
         >
           <option value="">No task</option>
           {tasks.map((t) => (
@@ -236,23 +236,23 @@ export default function PlaygroundPanel({ models, tasks, onToast }: Props) {
         value={system}
         onChange={(e) => setSystem(e.target.value)}
         placeholder="System prompt (optional)"
-        className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm dark:border-zinc-600 dark:bg-zinc-800"
+        className="w-full rounded-lg border border-[var(--border)] bg-[var(--panel-2)] px-3 py-1.5 text-sm"
       />
 
       {thread.length > 0 && (
-        <div className="max-h-64 space-y-2 overflow-y-auto rounded-lg border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-700 dark:bg-zinc-950">
+        <div className="max-h-64 space-y-2 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3">
           {thread.map((turn, i) => (
             <div key={i} className="text-sm">
               <span
                 className={`text-xs font-semibold uppercase ${
                   turn.role === "user"
-                    ? "text-indigo-600 dark:text-indigo-400"
-                    : "text-emerald-600 dark:text-emerald-400"
+                    ? "text-[var(--accent)]"
+                    : "text-[var(--good)]"
                 }`}
               >
                 {turn.role === "user" ? "You" : modelLabel || "Model"}
               </span>
-              <p className="whitespace-pre-wrap text-zinc-700 dark:text-zinc-300">
+              <p className="whitespace-pre-wrap text-[var(--fg)]">
                 {turn.content}
                 {running && i === thread.length - 1 && turn.role === "assistant" && (
                   <span className="ml-0.5 inline-block h-3 w-1.5 animate-pulse bg-emerald-500 align-baseline" />
@@ -271,25 +271,25 @@ export default function PlaygroundPanel({ models, tasks, onToast }: Props) {
           onChange={(e) => setPrompt(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && run()}
           placeholder={thread.length > 0 ? "Continue the conversation" : "Type a prompt and press Enter"}
-          className="flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm dark:border-zinc-600 dark:bg-zinc-800"
+          className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--panel-2)] px-3 py-1.5 text-sm"
         />
         <button
           onClick={run}
           disabled={!modelRowId || running || !prompt.trim()}
-          className="rounded-lg bg-indigo-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+          className="rounded-lg bg-[var(--accent)] px-4 py-1.5 text-sm font-medium text-[var(--on-accent)] hover:opacity-90 disabled:opacity-50"
         >
           {running ? "Running..." : thread.length > 0 ? "Send" : "Run"}
         </button>
       </div>
 
       {error && (
-        <pre className="rounded-lg bg-red-50 p-3 text-xs whitespace-pre-wrap text-red-700 dark:bg-red-950 dark:text-red-300">
+        <pre className="rounded-lg bg-[var(--bad)]/10 p-3 text-xs whitespace-pre-wrap text-[var(--bad)]">
           {error}
         </pre>
       )}
 
       {totals && (
-        <div className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400">
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--panel)] px-3 py-2 text-xs text-[var(--fg-muted)]">
           Conversation totals ({totals.turns} turn{totals.turns === 1 ? "" : "s"}):{" "}
           {totals.totalTokens.toLocaleString()} tokens (
           {totals.inputTokens.toLocaleString()} in / {totals.outputTokens.toLocaleString()} out), $

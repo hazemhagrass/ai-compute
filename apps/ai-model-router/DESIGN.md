@@ -459,7 +459,7 @@ Variants found, by frequency:
 - **Text link button**: `text-xs hover:underline`, fg-muted or bad.
 - **Icon button**: notification bell, `rounded-lg border px-2.5 py-1.5`, has `aria-label="Notifications"`.
 States: hover is opacity 90% (primary) or panel-2 fill (secondary); disabled is `opacity-50` (32 `disabled:` uses); loading is a label change ("Working…"); keyboard focus uses the shared accent `focus-visible` ring from `globals.css` (AICOMPUTE-29).
-- Do: copy the exact class string of the variant above until a `Button` primitive exists. Don't: introduce new colours (ComparePanel and PlaygroundPanel use `bg-indigo-600 text-white`, see M2).
+- Do: copy the exact class string of the variant above until a `Button` primitive exists. Don't: introduce new colours (ComparePanel and PlaygroundPanel used `bg-indigo-600 text-white` until AICOMPUTE-45 moved them to `bg-[var(--accent)] text-[var(--on-accent)]`).
 
 ### Form fields (inline)
 - Form input: `mt-1.5 w-full rounded-lg border border-[var(--border)] bg-[var(--panel-2)]/60 px-3 py-2.5 text-sm focus:border-[var(--accent)]`; mono variant for keys and ids.
@@ -596,9 +596,9 @@ Code versus this spec, measured on `main` at `da5d79d` (2026-11-29), 144 source 
 
 | ID | Severity | Mismatch | Where (file:line) | Proposed fix | Plane |
 |---|---|---|---|---|---|
-| M1 | Polish | Text on accent is the raw literal `#06070c` (34 uses) although `--on-accent` is defined and used 4 times | `globals.css:14` defines it; `AppShell.tsx:84,91`; `LoginForm.tsx:108`; `ProvidersPanel.tsx:121,512`; `ModelsPanel.tsx:243,447,679`; `HermesPanel.tsx` 17; `RouterPanel.tsx` 5; `AnalyticsPanel.tsx` 2; `DashboardPanel.tsx` 1; `SettingsPanel.tsx` 1 | Replace the literals with `var(--on-accent)` | AICOMPUTE-34 |
-| M2a | Friction | Off-palette Tailwind colours: 81 uses of zinc, gray, slate, red, green, blue, white, black | `PlaygroundPanel.tsx` 38; `ComparePanel.tsx` 33; `DashboardPanel.tsx` 4; `SettingsPanel.tsx` 4; `AppShell.tsx:249`; `LogsPanel.tsx:267` | Restyle with tokens (input, button-primary, bad/good/warn) | AICOMPUTE-22 |
-| M2b | Blocker | 36 `dark:` variants follow the OS `prefers-color-scheme` in Tailwind v4, so a light OS puts white form controls on the dark page: fg on white measures 1.18:1 | `PlaygroundPanel.tsx` 20 (`:193`); `ComparePanel.tsx` 16 (`:22`); evidence `docs/screenshots/06-compare-light-os-mismatch.png` | Drop the `dark:` pairs and use tokens, or pin the app to its own dark palette | AICOMPUTE-45 |
+| M1 | Polish | Text on accent is the raw literal `#06070c` (34 uses) although `--on-accent` is defined and used 6 times | `globals.css:14` defines it; `AppShell.tsx:84,91`; `LoginForm.tsx:108`; `ProvidersPanel.tsx:121,512`; `ModelsPanel.tsx:243,447,679`; `HermesPanel.tsx` 17; `RouterPanel.tsx` 5; `AnalyticsPanel.tsx` 2; `DashboardPanel.tsx` 1; `SettingsPanel.tsx` 1 | Replace the literals with `var(--on-accent)` | AICOMPUTE-34 |
+| M2a | Friction | Off-palette Tailwind colours: 10 uses of zinc, gray, slate, red, green, blue, white, black (was 81; AICOMPUTE-45 removed the 71 in `ComparePanel` 33 + `PlaygroundPanel` 38) | `DashboardPanel.tsx` 4; `SettingsPanel.tsx` 4; `AppShell.tsx:249`; `LogsPanel.tsx:267` | Restyle with tokens (input, button-primary, bad/good/warn) | AICOMPUTE-22 |
+| M2b | Blocker | Fixed (AICOMPUTE-45, this branch): 36 `dark:` variants followed the OS `prefers-color-scheme` in Tailwind v4, so a light OS put white form controls on the dark page: fg on white measured 1.18:1 | `PlaygroundPanel.tsx` 20 (`:193`); `ComparePanel.tsx` 16 (`:22`); evidence `docs/screenshots/06-compare-light-os-mismatch.png` | The `dark:` pairs are gone (0 left in `src`): inputs are `border-[var(--border)] bg-[var(--panel-2)]`, primary buttons `bg-[var(--accent)] text-[var(--on-accent)]`, body/helper text `var(--fg)` / `var(--fg-muted)`, errors and roles `var(--bad)` / `var(--good)` | AICOMPUTE-45 |
 | M3 | Polish | Scrollbar thumb hover is the raw value `#2d364d` | `globals.css:76` | Add a token (for example `--border-strong`) | AICOMPUTE-23 |
 | M4 | Blocker | Fixed (AICOMPUTE-24, this branch): `HourHistogram` used `var(--accent2)`, which is undefined (the variable is `--accent-2`), so the bar gradient was invalid and bars with calls rendered unfilled | `ui.tsx:381` | Uses `var(--accent-2)`; fixed in `08d68b7` | AICOMPUTE-24 |
 | M5 | Friction | No shared Button, Input, Select, Table, Badge, Dialog or Toast primitive; 95 buttons, 83 inputs, 23 selects, 13 tables styled inline | all panels; heaviest in `HermesPanel.tsx`, `ModelsPanel.tsx`, `ProvidersPanel.tsx`, `ComparePanel.tsx`, `PlaygroundPanel.tsx` | Extract primitives into `ui.tsx` over time | AICOMPUTE-25 |
@@ -611,7 +611,7 @@ Code versus this spec, measured on `main` at `da5d79d` (2026-11-29), 144 source 
 | M12 | Polish | Screenshots cover 1280x900 OS dark LTR only; 390px, light theme and Arabic RTL were never captured because no light theme or RTL support exists | `docs/screenshots/01` to `06` | Capture 390px once mobile review is in scope | evidence-only |
 | M13 | Polish | `--bg-soft` is defined and unused | `globals.css:5` | Use or remove | folded into M10 (pending) |
 
-Totals: 14 rows. Fixed in this branch (`08d68b7`, PR #206): M4, M7, M8, M9. Still open: 2 Blocker (M2b, M11), 4 Friction (M2a, M5, M6, M10), 4 Polish (M1, M3, M12, M13). Their Plane tickets stay open until this branch lands on `main`.
+Totals: 14 rows. Fixed: M4, M7, M8, M9 (`08d68b7`, PR #206) and M2b (AICOMPUTE-45, this branch). Still open: 1 Blocker (M11), 4 Friction (M2a, M5, M6, M10), 4 Polish (M1, M3, M12, M13). Their Plane tickets stay open until the fix lands on `main`.
 
 Linter result, run from the repo root on this file on 2026-11-29 (`npx -y @google/design.md@0.4.0 lint apps/ai-model-router/DESIGN.md`): **0 errors, 2 warnings, 1 info**; it was 8 warnings while `fg-dim` was still #5c657d.
 
@@ -622,4 +622,4 @@ Linter result, run from the repo root on this file on 2026-11-29 (`npx -y @googl
 
 The linter reads only the pairs declared in the front matter, so it does not see the composited translucent rows or the white-on-bad count bubble in the page body; those numbers come from the measured tables above.
 
-How the numbers in this file were produced: `grep` counts over `apps/ai-model-router/src/**/*.{ts,tsx}` excluding `*.test.*` for every class, hex and attribute count; `git show origin/main:...` for the token block; WCAG 2.x relative-luminance maths over the token hex values with sRGB alpha compositing for the translucent rows; `apps/ai-model-router/scripts/check-design-tokens.sh` for the off-palette ratchet, which is narrower than a raw scan because it counts a fixed alias set (81; a broader scan that also counts `white` and `black` utilities finds more).
+How the numbers in this file were produced: `grep` counts over `apps/ai-model-router/src/**/*.{ts,tsx}` excluding `*.test.*` for every class, hex and attribute count; `git show origin/main:...` for the token block; WCAG 2.x relative-luminance maths over the token hex values with sRGB alpha compositing for the translucent rows; `apps/ai-model-router/scripts/check-design-tokens.sh` for the off-palette ratchet, which is narrower than a raw scan because it counts a fixed alias set (81 before AICOMPUTE-45, 10 after; a broader scan that also counts `white` and `black` utilities finds more).
