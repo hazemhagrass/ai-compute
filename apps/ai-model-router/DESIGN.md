@@ -12,7 +12,7 @@ colors:
   border-soft: "#1a1f2e"
   fg: "#e8ecf5"
   fg-muted: "#8b94ad"
-  fg-dim: "#5c657d"
+  fg-dim: "#7d87a1"
   accent: "#6c8cff"
   accent-2: "#a56cff"
   good: "#3ddc97"
@@ -530,6 +530,7 @@ Contrast, WCAG 2.x, dark theme only (computed from the token hex values, solid b
 | good #3ddc97 | panel | 10.51 | pass | pass |
 | warn #ffb45c | panel | 10.55 | pass | pass |
 | bad #ff6b7e | panel | 6.77 | pass | pass |
+| fg #e8ecf5 | #ffffff (light-OS form controls) | 1.18 | **fail** | **fail** |
 | #ffffff | bad #ff6b7e (count bubble) | 2.74 | **fail** | **fail** |
 | #ffffff | indigo-600 #4f46e5 (Compare/Playground) | 6.29 | pass | pass |
 | border #212738 | panel | 1.25 | n/a | **fail** (inputs boundary) |
@@ -539,11 +540,11 @@ fg-dim is used for small text (11px and 10px labels, table headers, placeholders
 
 Focus: a single `focus-visible` rule in `globals.css` draws a 2px accent ring with a 2px offset on buttons, tabs, links, inputs, selects and textareas (AICOMPUTE-29). Accent on panel is 6.04:1, and the offset puts the ring over the surrounding surface even on accent-filled tabs and buttons. Inputs keep their accent border change in addition to the ring.
 
-Semantics: `aria-label` x3, `aria-hidden` x1 in total. Tabs have no tab roles; the dialog has no dialog role, Escape or focus trap; toasts have no live region. Most form fields use wrapping `<label>`, one uses `htmlFor`.
+Semantics: source scan found `aria-label` x19 and `aria-hidden` x0. Tabs have no tab roles; the dialog has no dialog role, Escape or focus trap; toasts have no live region. Most form fields use wrapping `<label>`, one uses `htmlFor`.
 
 Targets: compact buttons `px-3 py-1.5 text-xs` are about 28px tall, above the 24px minimum. Text link buttons (`text-xs hover:underline`) can fall below 24px tall.
 
-Not checked in this pass: rendered screenshots. The app was not running locally and the repo is read-only for this task, so no visual verification was done (see M12).
+Screenshot verification: captured at 1280x900 from the local production build at `22ad363` with computed-style checks: `docs/screenshots/01-hermes-dark-ltr.png`, `02-router-dark-ltr.png`, `03-analytics-dark-ltr.png`, `04-logs-dark-ltr.png`, `05-compare-dark-ltr.png`. `docs/screenshots/06-compare-light-os-mismatch.png` records the light-OS contrast failure. The app has no light theme or RTL, so no light-theme or RTL screenshots were taken. The local vision model was unavailable, so visual review used computed styles and captured PNGs.
 
 ## HARD RULES
 
@@ -565,18 +566,18 @@ Code vs. this spec, as of `7ab47bc`. Each needs a Plane ticket via beinno-plane 
 
 | ID | Mismatch | Where | Proposed fix |
 |---|---|---|---|
-| M1 | Text on accent is the raw literal `#06070c` (33 uses, plus `/70`) | AppShell 84, 91; LoginForm 108; ProvidersPanel 121, 512; ModelsPanel 240, 442, 674; AnalyticsPanel 254, 383; DashboardPanel 191; SettingsPanel 227, 363, 473, 563; HermesPanel (13); RouterPanel 65, 67, 69, 217, 389 | Add `--on-accent: #06070c` to `:root` and replace |
-| M2 | Off-palette Tailwind colours and `dark:` variants (zinc, indigo, red, green, emerald, amber, white, black; 36 `dark:`). In Tailwind v4 `dark:` follows the OS `prefers-color-scheme`, so with a light OS these panels show white fields on the dark page | ComparePanel, PlaygroundPanel (whole panels); DashboardPanel 100, 202, 235; SettingsPanel 279, 291, 320, 428; AppShell 249 `text-white`; LogsPanel 267 `bg-black/70` | Restyle with tokens (input, button-primary, bad/good/warn); add a `--scrim` token |
+| M1 | Text on accent is the raw literal `#06070c` (34 uses), although `--on-accent` is already defined in `:root` | AppShell 84, 91; LoginForm 108; ProvidersPanel 121, 512; ModelsPanel 243, 447, 679; AnalyticsPanel; DashboardPanel; SettingsPanel; HermesPanel (17); RouterPanel (5) | Replace the literals with `var(--on-accent)` |
+| M2 | Off-palette Tailwind colours (81 uses) and `dark:` variants (36 uses) in zinc, indigo, red, green, emerald, amber, white and black. In Tailwind v4 `dark:` follows the OS `prefers-color-scheme`, so with a light OS these panels show white fields on the dark page | PlaygroundPanel (38 off-palette, 20 `dark:`), ComparePanel (33, 16); DashboardPanel (4); SettingsPanel (4); AppShell 249 `text-white`; LogsPanel 267 `bg-black/70` | Restyle with tokens (input, button-primary, bad/good/warn); add a `--scrim` token |
 | M3 | Scrollbar thumb hover `#2d364d` is raw | globals.css 76 | Add a token (for example `--border-strong`) |
 | M4 | Fixed (AICOMPUTE-24): `HourHistogram` used undefined `var(--accent2)`, which invalidated the bar gradient | ui.tsx 381 | Now uses `var(--accent-2)` |
-| M5 | No shared Button, Input, Select, Table, Badge, Dialog or Toast primitive; 84 buttons styled inline with at least 6 primary variants; 42 buttons have their class computed inline | all panels, HermesPanel (28 buttons), ModelsPanel (14) | Extract primitives into `ui.tsx` over time |
-| M6 | Pixel font sizes 11/10/9px with no named token; 9px and 10px are below a comfortable reading size | 77 uses | Add named text tokens or move to `text-xs` minimum |
+| M5 | No shared Button, Input, Select, Table, Badge, Dialog or Toast primitive; 95 buttons, 83 inputs and 23 selects styled inline | all panels, HermesPanel, ModelsPanel, ProvidersPanel, ComparePanel, PlaygroundPanel | Extract primitives into `ui.tsx` over time |
+| M6 | Pixel font sizes 11/10/9px with no named token; 9px and 10px are below a comfortable reading size | 90 uses, led by HermesPanel (39), RouterPanel (13), ProvidersPanel (9), LogsPanel (9) | Add named text tokens or move to `text-xs` minimum |
 | M7 | Fixed (AICOMPUTE-27): fg-dim failed AA for small text (3.02 to 3.44:1) | labels, table headers, placeholders, subtitles | `--fg-dim` is now #7d87a1 (5.58:1 on bg, 5.17:1 on panel, 4.89:1 on panel-2) |
 | M8 | Fixed (AICOMPUTE-28): no `prefers-reduced-motion` handling | globals.css | Reduced-motion block disables `amr-in`, `amr-pulse`, `animate-pulse` and transitions |
 | M9 | Fixed (AICOMPUTE-29): no visible focus (14 `outline-none`, 0 `focus-visible:`) | all panels, AppShell | One shared accent `focus-visible` ring in globals.css; all 14 `outline-none` removed |
 | M10 | `@theme inline` names (`bg-panel`, `text-dim`, `accent2`...) are defined but unused (0 uses); code uses `bg-[var(--...)]`. Two naming systems for the same colours | globals.css 28 to 43 | Pick one pattern (keep `var()` as the documented house style, or migrate) |
-| M11 | Accessibility semantics missing: notification count white on bad 2.74:1; input borders 1.25:1; tabs without tab roles; dialog without role, Escape, focus trap; toasts without live region; only 3 `aria-label` | AppShell, LogsPanel, all forms | Fix per item |
-| M12 | No screenshot verification of this spec yet (app not running, repo read-only for this task) | n/a | Screenshot Hermes, Router, Analytics, Logs dialog and Compare at 1280px and 390px and compare with this file |
+| M11 | Accessibility semantics missing: notification count white on bad 2.74:1; input borders 1.25:1; tabs without tab roles; dialog without role, Escape, focus trap; toasts without live region; only 19 `aria-label` | AppShell, LogsPanel, all forms | Fix per item |
+| M12 | Screenshot verification was done at 1280px OS dark LTR only; 390px mobile, light theme and Arabic RTL were not captured because no light theme or RTL support exists | `docs/screenshots/01` to `05`; `06` shows the light-OS mismatch | Capture 390px views once mobile review is in scope; treat `06` as the ticket for the `dark:` mismatch |
 | M13 | `--bg-soft` is defined but unused | globals.css 5 | Use or remove |
 
 Linter note (`npx @google/design.md lint`, v0.4.0): 0 errors, 8 warnings. Seven are the real contrast failures in M7 and M11 (fg-dim text, white count bubble). One is `missing-primary`: the code names its brand colour `accent`, not `primary`, and this file keeps the code name on purpose.
