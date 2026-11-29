@@ -2,21 +2,21 @@
 # Design-token ratchet for apps/ai-model-router (see DESIGN.md).
 #
 # Counts raw hex colours, off-palette Tailwind colour classes and raw pixel
-# font sizes in src/**/*.tsx (test files excluded). Fails when a count rises
-# above its committed baseline. When you remove violations, lower the baseline
-# in the same commit so the ratchet keeps the gain.
+# font sizes in src/**/*.ts and src/**/*.tsx (test files excluded). Fails when a
+# count rises above its committed baseline. When you remove violations, lower the
+# baseline in the same commit so the ratchet keeps the gain.
 #
 # Run from apps/ai-model-router: pnpm lint:design
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-# Baselines on chore/AICOMPUTE-design-wave2 after merging origin/main d708cc6
-# (AICOMPUTE-45 had already taken raw hex from 37 to 34 and off-palette from 81
-# to 10). Wave 2 finishes the job: the last raw hex is the --on-accent definition
-# in globals.css (not scanned; .tsx only), the last off-palette class
-# (bg-emerald-500, pre-existing) is now var(--good), and no pixel text sizes are
-# left, so all three counts are zero. Lower only, never raise.
+# Baselines on main 2b40ca2 after wave 2 merged (AICOMPUTE-45 had already taken
+# raw hex from 37 to 34 and off-palette from 81 to 10). Wave 2 finishes the job:
+# the last raw hex is the --on-accent definition in globals.css (not scanned:
+# only src is read), the last off-palette class (bg-emerald-500, pre-existing)
+# is now var(--good), and no pixel text sizes are left, so all three counts are
+# zero. Lower only, never raise.
 HEX_BASELINE=0
 OFF_PALETTE_BASELINE=0
 PIXEL_TEXT_BASELINE=0
@@ -26,14 +26,17 @@ PIXEL_TEXT_BASELINE=0
 # shorthand rule keeps issue references such as (#156) in comments out.
 HEX_RE='#[0-9a-fA-F]{6,8}\b|\[#[0-9a-fA-F]{3,4}\]'
 OFF_PALETTE_RE='\b(text|bg|border|ring|fill|stroke|divide|from|to|via|outline|decoration|caret|accent)-(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|white|black)(-[0-9]{2,3})?(/[0-9]+)?\b'
-# Any numeric font size, however it is spelled: text-[10px],
-# text-[length:10px], fractional values, rem/em/pt/ch/ex/vw/vh, and the
-# functional forms text-[calc(5px+5px)], text-[clamp(0.75rem,1vw,1rem)],
-# text-[min(1rem,12px)], plus the arbitrary property [font-size:10px].
-# The pattern does not require a digit at the start of the brackets, because
-# calc()/clamp() put a function name there, and the token form
-# text-[length:var(--text-2xs)] still does not match (no numeric unit).
-PIXEL_TEXT_RE='text-\[[^]]*[0-9]+(\.[0-9]+)?(px|rem|em|pt|ch|ex|vw|vh)\b[^]]*\]|\[font-size:[^]]*[0-9][^]]*\]'
+# Raw font sizes are found by inversion, not by listing units. Every
+# text-[...] arbitrary value is a violation unless its whole content is a
+# design token reference: text-[var(--fg)] (a colour) or
+# text-[length:var(--text-2xs)] (the one approved size). Listing units instead
+# leaked text-[calc(5px+5px)], clamp()/min()/max(), vmin/dvh/q/in and any unit
+# added to CSS later, while reading as if it caught everything.
+# The arbitrary property form [font-size:10px] bypasses the text- prefix
+# entirely, so it is counted separately.
+ARBITRARY_TEXT_RE='text-\[[^]]*\]'
+ALLOWED_TEXT_RE=':[0-9]+:text-\[(length:)?var\(--[a-z0-9-]+\)\]$'
+FONT_SIZE_PROPERTY_RE='\[font-size:[^]]*\]'
 
 # grep exits 1 for "no match" (fine) and 2+ for a real error (unreadable file,
 # bad pattern). Only the first is tolerated, so a broken scan cannot pass.
@@ -51,7 +54,15 @@ scan() {
 
 hex_hits="$(scan "$HEX_RE")"
 off_hits="$(scan "$OFF_PALETTE_RE")"
-pixel_text_hits="$(scan "$PIXEL_TEXT_RE")"
+# Inverted scan: keep every arbitrary text value that is not a token
+# reference, then add the arbitrary font-size property. grep -v exits 1 when
+# every match was allowed, which is the good case, so it must not fail the run.
+pixel_text_hits="$(
+  {
+    scan "$ARBITRARY_TEXT_RE" | grep -vE "$ALLOWED_TEXT_RE" || true
+    scan "$FONT_SIZE_PROPERTY_RE" || true
+  }
+)"
 
 count() {
   if [ -z "$1" ]; then echo 0; else printf '%s\n' "$1" | wc -l | tr -d ' '; fi
