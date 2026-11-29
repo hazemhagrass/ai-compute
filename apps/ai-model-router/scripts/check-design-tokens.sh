@@ -23,7 +23,12 @@ PIXEL_TEXT_BASELINE=0
 
 HEX_RE='#[0-9a-fA-F]{3,8}\b'
 OFF_PALETTE_RE='\b(text|bg|border|ring)-(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|white|black)(-[0-9]{2,3})?(/[0-9]+)?\b'
-PIXEL_TEXT_RE='text-\[[0-9]+px\]'
+# Any numeric font size, in either Tailwind form: text-[10px] and
+# text-[length:10px], with fractional values, and rem/em/pt as well as px.
+# The token form text-[length:var(--text-2xs)] has no leading digits, so it
+# does not match. Keep the two forms covered or the guard is bypassable by
+# writing the same 10px a different way.
+PIXEL_TEXT_RE='text-\[(length:)?[0-9]+(\.[0-9]+)?(px|rem|em|pt)\]'
 
 # grep exits 1 for "no match" (fine) and 2+ for a real error (unreadable file,
 # bad pattern). Only the first is tolerated, so a broken scan cannot pass.
