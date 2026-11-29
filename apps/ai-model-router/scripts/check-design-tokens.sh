@@ -11,13 +11,13 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-# Baselines lowered by AICOMPUTE-45 and AICOMPUTE-34 (hex: 0; off-palette: 10).
+# Baselines lowered by AICOMPUTE-34 and AICOMPUTE-22 (hex: 0; off-palette: 0).
 # Lower only, never raise.
 HEX_BASELINE=0
-OFF_PALETTE_BASELINE=10
+OFF_PALETTE_BASELINE=0
 
 HEX_RE='#[0-9a-fA-F]{3,8}\b'
-OFF_PALETTE_RE='\b(text|bg|border|ring)-(zinc|gray|slate|neutral|red|green|blue|white|black)(-[0-9]{2,3})?(/[0-9]+)?\b'
+OFF_PALETTE_RE='\b(text|bg|border|ring)-(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|white|black)(-[0-9]{2,3})?(/[0-9]+)?\b'
 
 # grep exits 1 for "no match" (fine) and 2+ for a real error (unreadable file,
 # bad pattern). Only the first is tolerated, so a broken scan cannot pass.

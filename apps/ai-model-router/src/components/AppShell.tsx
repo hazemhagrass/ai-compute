@@ -246,7 +246,7 @@ function NotificationBell({ onNavigate }: { onNavigate: (tab: TabId) => void }) 
       >
         <span aria-hidden>🔔</span>
         {unread > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--bad)] px-1 text-[9px] font-semibold text-white">
+          <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--bad)] px-1 text-[9px] font-semibold text-[var(--on-accent)]">
             {unread > 9 ? "9+" : unread}
           </span>
         )}

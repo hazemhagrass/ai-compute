@@ -255,7 +255,7 @@ export default function PlaygroundPanel({ models, tasks, onToast }: Props) {
               <p className="whitespace-pre-wrap text-[var(--fg)]">
                 {turn.content}
                 {running && i === thread.length - 1 && turn.role === "assistant" && (
-                  <span className="ml-0.5 inline-block h-3 w-1.5 animate-pulse bg-emerald-500 align-baseline" />
+                  <span className="ml-0.5 inline-block h-3 w-1.5 animate-pulse bg-[var(--good)] align-baseline" />
                 )}
               </p>
             </div>
