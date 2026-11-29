@@ -240,7 +240,7 @@ export default function ModelsPanel({
         </button>
         <button
           onClick={() => setEditing("new")}
-          className="rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[#06070c] hover:opacity-90"
+          className="rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:opacity-90"
         >
           + Add model
         </button>
@@ -444,7 +444,7 @@ export default function ModelsPanel({
                 <button
                   onClick={applyEval}
                   disabled={evaluating !== null || Object.keys(evalPreview.updates).length === 0}
-                  className="rounded bg-[var(--accent)] px-3 py-1 font-medium text-[#06070c] disabled:opacity-40"
+                  className="rounded bg-[var(--accent)] px-3 py-1 font-medium text-[var(--on-accent)] disabled:opacity-40"
                 >
                   Apply {Object.keys(evalPreview.updates).length} scores
                 </button>
@@ -676,7 +676,7 @@ function ModelForm({
         <button
           onClick={save}
           disabled={saving}
-          className="rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[#06070c] hover:opacity-90 disabled:opacity-50"
+          className="rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:opacity-90 disabled:opacity-50"
         >
           {saving ? "Saving…" : "Save model"}
         </button>

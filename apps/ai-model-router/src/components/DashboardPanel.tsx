@@ -188,7 +188,7 @@ export default function DashboardPanel({ initial }: { initial: Analytics | null 
               disabled={loading}
               className={`rounded-md px-3 py-1 transition-colors ${
                 days === d
-                  ? "bg-[var(--accent)] text-[#06070c]"
+                  ? "bg-[var(--accent)] text-[var(--on-accent)]"
                   : "hover:bg-[var(--panel-2)]"
               } ${loading ? "opacity-60" : ""}`}
             >

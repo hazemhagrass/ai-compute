@@ -642,7 +642,7 @@ function RetentionSection() {
         <button
           onClick={vm.savePolicy}
           disabled={view.saving}
-          className="rounded-md bg-[var(--accent)] px-3 py-1.5 text-sm text-[#06070c] disabled:opacity-50"
+          className="rounded-md bg-[var(--accent)] px-3 py-1.5 text-sm text-[var(--on-accent)] disabled:opacity-50"
         >
           {view.saving ? "Saving..." : "Save policy"}
         </button>

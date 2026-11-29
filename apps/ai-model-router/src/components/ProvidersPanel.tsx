@@ -118,7 +118,7 @@ export default function ProvidersPanel({
         />
         <button
           onClick={() => setEditingId("new")}
-          className="rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[#06070c] hover:opacity-90"
+          className="rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:opacity-90"
         >
           + Add provider
         </button>
@@ -509,7 +509,7 @@ function ProviderForm({
         <button
           onClick={save}
           disabled={saving}
-          className="rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[#06070c] hover:opacity-90 disabled:opacity-50"
+          className="rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:opacity-90 disabled:opacity-50"
         >
           {saving ? "Saving…" : "Save provider"}
         </button>

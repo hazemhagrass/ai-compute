@@ -62,11 +62,11 @@ export default function RouterPanel({
                 onClick={() => vm.setMode(k)}
                 className={`flex-1 rounded-md px-3 py-2 font-medium transition-colors ${
                   view.isPreset && k === "preset"
-                    ? "bg-[var(--accent)] text-[#06070c]"
+                    ? "bg-[var(--accent)] text-[var(--on-accent)]"
                     : view.isDescribe && k === "describe"
-                      ? "bg-[var(--accent)] text-[#06070c]"
+                      ? "bg-[var(--accent)] text-[var(--on-accent)]"
                       : view.isManual && k === "manual"
-                        ? "bg-[var(--accent)] text-[#06070c]"
+                        ? "bg-[var(--accent)] text-[var(--on-accent)]"
                         : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
                 }`}
               >
@@ -214,7 +214,7 @@ export default function RouterPanel({
         <button
           onClick={vm.run}
           disabled={view.busy}
-          className="w-full rounded-xl bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] px-4 py-3.5 text-sm font-semibold text-[#06070c] transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="w-full rounded-xl bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] px-4 py-3.5 text-sm font-semibold text-[var(--on-accent)] transition-opacity hover:opacity-90 disabled:opacity-50"
         >
           {view.busy ? "Routing…" : "Recommend a model"}
         </button>
@@ -386,7 +386,7 @@ function ResultRow({
             <span
               className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-bold ${
                 rank === 1
-                  ? "bg-[var(--accent)] text-[#06070c]"
+                  ? "bg-[var(--accent)] text-[var(--on-accent)]"
                   : "bg-[var(--panel-2)] text-[var(--fg-dim)]"
               }`}
             >

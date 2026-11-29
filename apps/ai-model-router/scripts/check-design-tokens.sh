@@ -11,9 +11,9 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-# Baselines lowered by AICOMPUTE-45 after ComparePanel and PlaygroundPanel moved
-# to tokens (hex: 34, all #06070c; off-palette: 10). Lower only, never raise.
-HEX_BASELINE=34
+# Baselines lowered by AICOMPUTE-45 and AICOMPUTE-34 (hex: 0; off-palette: 10).
+# Lower only, never raise.
+HEX_BASELINE=0
 OFF_PALETTE_BASELINE=10
 
 HEX_RE='#[0-9a-fA-F]{3,8}\b'

@@ -81,14 +81,14 @@ export default function AppShell({ initial }: { initial: InitialData }) {
             onClick={() => setTab(t.id)}
             className={`group shrink-0 rounded-lg px-4 py-2.5 text-left transition-colors ${
               tab === t.id
-                ? "bg-[var(--accent)] text-[#06070c]"
+                ? "bg-[var(--accent)] text-[var(--on-accent)]"
                 : "hover:bg-[var(--panel-2)]"
             }`}
           >
             <div className="text-sm font-medium">{t.label}</div>
             <div
               className={`text-[10px] ${
-                tab === t.id ? "text-[#06070c]/70" : "text-[var(--fg-dim)]"
+                tab === t.id ? "text-[var(--on-accent)]/70" : "text-[var(--fg-dim)]"
               }`}
             >
               {t.hint}

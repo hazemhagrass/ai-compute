@@ -105,7 +105,7 @@ export default function LoginForm({ configured }: { configured: boolean }) {
           <button
             type="submit"
             disabled={busy || !password}
-            className="w-full rounded-xl bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] px-4 py-3 text-sm font-semibold text-[#06070c] hover:opacity-90 disabled:opacity-50"
+            className="w-full rounded-xl bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] px-4 py-3 text-sm font-semibold text-[var(--on-accent)] hover:opacity-90 disabled:opacity-50"
           >
             {busy ? "Working…" : isSetup ? "Set password" : "Sign in"}
           </button>

@@ -384,7 +384,7 @@ export default function HermesPanel({
                 key={id}
                 onClick={() => setTab(id)}
                 className={`rounded-lg px-3 py-1.5 ${
-                  tab === id ? "bg-[var(--accent)] text-[#06070c] font-semibold" : "hover:bg-[var(--panel-2)]"
+                  tab === id ? "bg-[var(--accent)] text-[var(--on-accent)] font-semibold" : "hover:bg-[var(--panel-2)]"
                 }`}
               >
                 {label}
@@ -536,7 +536,7 @@ function NewProfileForm({
         <button
           onClick={create}
           disabled={saving}
-          className="rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[#06070c] hover:opacity-90 disabled:opacity-50"
+          className="rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:opacity-90 disabled:opacity-50"
         >
           {saving ? "Creating…" : "Create profile"}
         </button>
@@ -703,7 +703,7 @@ function ProvidersTab({
       <div className="flex justify-end">
         <button
           onClick={() => onShowAdd(!showAdd)}
-          className="rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[#06070c] hover:opacity-90"
+          className="rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:opacity-90"
         >
           + Add provider
         </button>
@@ -1003,7 +1003,7 @@ function ProviderForm({
         <button
           onClick={save}
           disabled={saving}
-          className="rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[#06070c] hover:opacity-90 disabled:opacity-50"
+          className="rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:opacity-90 disabled:opacity-50"
         >
           {saving ? "Saving…" : "Save provider"}
         </button>
@@ -1082,7 +1082,7 @@ function DeleteTierConfirm({
         <button
           onClick={() => void confirmDelete()}
           disabled={saving}
-          className="rounded-xl bg-[var(--bad)] px-5 py-2.5 text-sm font-semibold text-[#06070c] hover:opacity-90 disabled:opacity-50"
+          className="rounded-xl bg-[var(--bad)] px-5 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:opacity-90 disabled:opacity-50"
         >
           {saving ? "Deleting\u2026" : "Confirm delete"}
         </button>
@@ -1254,7 +1254,7 @@ function CopyRouterPanel({
           <button
             onClick={() => void confirmCopy()}
             disabled={busy || !preview.valid}
-            className="rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[#06070c] hover:opacity-90 disabled:opacity-50"
+            className="rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:opacity-90 disabled:opacity-50"
           >
             {busy ? "Copying…" : "Confirm copy"}
           </button>
@@ -1389,7 +1389,7 @@ function RouterTab({
         </button>
         <button
           onClick={() => setAddingTier(!addingTier)}
-          className="rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[#06070c] hover:opacity-90"
+          className="rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:opacity-90"
         >
           + Add tier
         </button>
@@ -1861,7 +1861,7 @@ function ClassifierPoolEditor({
             <button
               onClick={() => void run(false)}
               disabled={saving || !preview.valid}
-              className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[#06070c] hover:opacity-90 disabled:opacity-50"
+              className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--on-accent)] hover:opacity-90 disabled:opacity-50"
             >
               {saving ? "Saving…" : "Confirm save"}
             </button>
@@ -1878,7 +1878,7 @@ function ClassifierPoolEditor({
           <button
             onClick={() => void run(true)}
             disabled={saving}
-            className="mt-3 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[#06070c] hover:opacity-90 disabled:opacity-50"
+            className="mt-3 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--on-accent)] hover:opacity-90 disabled:opacity-50"
           >
             {saving ? "Checking…" : "Save classifier pool"}
           </button>
@@ -1984,7 +1984,7 @@ function ClassifierSettingsForm({
         <button
           onClick={save}
           disabled={saving}
-          className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[#06070c] hover:opacity-90 disabled:opacity-50"
+          className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--on-accent)] hover:opacity-90 disabled:opacity-50"
         >
           {saving ? "Saving…" : "Save classifier settings"}
         </button>
@@ -2043,7 +2043,7 @@ function RouterBehaviorForm({
           />
           <button
             onClick={saveCooldown}
-            className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[#06070c] hover:opacity-90"
+            className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--on-accent)] hover:opacity-90"
           >
             Save
           </button>
@@ -2173,7 +2173,7 @@ function SystemOneForm({
         <button
           onClick={save}
           disabled={saving}
-          className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[#06070c] hover:opacity-90 disabled:opacity-50"
+          className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--on-accent)] hover:opacity-90 disabled:opacity-50"
         >
           {saving ? "Saving…" : "Save SystemOne"}
         </button>
@@ -2301,7 +2301,7 @@ function TaskRoutesEditor({
           <button
             onClick={addRoute}
             disabled={saving}
-            className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[#06070c] hover:opacity-90 disabled:opacity-50"
+            className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--on-accent)] hover:opacity-90 disabled:opacity-50"
           >
             {saving ? "Saving…" : "Add route"}
           </button>
@@ -2493,7 +2493,7 @@ function TierForm({
             <button
               onClick={() => void run(false)}
               disabled={saving || !preview.valid}
-              className="rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[#06070c] hover:opacity-90 disabled:opacity-50"
+              className="rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:opacity-90 disabled:opacity-50"
             >
               {saving ? "Saving…" : "Confirm save"}
             </button>
@@ -2509,7 +2509,7 @@ function TierForm({
             <button
               onClick={() => void run(true)}
               disabled={saving}
-              className="rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[#06070c] hover:opacity-90 disabled:opacity-50"
+              className="rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:opacity-90 disabled:opacity-50"
             >
               {saving ? "Checking…" : "Save tier"}
             </button>
@@ -2653,7 +2653,7 @@ function FallbackChainEditor({
         <button
           onClick={save}
           disabled={saving}
-          className="mt-3 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[#06070c] hover:opacity-90 disabled:opacity-50"
+          className="mt-3 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--on-accent)] hover:opacity-90 disabled:opacity-50"
         >
           {saving ? "Saving…" : "Save fallback chain"}
         </button>
@@ -2779,7 +2779,7 @@ function AliasesEditor({
           <button
             onClick={addAlias}
             disabled={saving}
-            className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[#06070c] hover:opacity-90 disabled:opacity-50"
+            className="rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--on-accent)] hover:opacity-90 disabled:opacity-50"
           >
             {saving ? "Saving…" : "Add alias"}
           </button>

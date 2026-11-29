@@ -251,7 +251,7 @@ function RangePicker({
             onClick={() => setDays(r.days)}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               days === r.days
-                ? "bg-[var(--accent)] text-[#06070c]"
+                ? "bg-[var(--accent)] text-[var(--on-accent)]"
                 : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
             }`}
           >
@@ -380,7 +380,7 @@ function ReconciliationSection({
       <button
         onClick={run}
         disabled={busy}
-        className="mt-3 rounded-md bg-[var(--accent)] px-3 py-1.5 text-sm text-[#06070c] disabled:opacity-50"
+        className="mt-3 rounded-md bg-[var(--accent)] px-3 py-1.5 text-sm text-[var(--on-accent)] disabled:opacity-50"
       >
         {busy ? "Reconciling…" : "Reconcile"}
       </button>
