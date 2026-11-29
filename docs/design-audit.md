@@ -2,6 +2,8 @@
 
 Baseline: `origin/main` at `da5d79d` (2026-11-29). App root `apps/ai-model-router`. Every number below was measured on that commit over 144 source files (19 `.tsx`, 125 `.ts`, 23,096 lines) with `*.test.*` excluded; the command behind each section is named so it can be re-run. Documentation files are not token sources. Nothing here was inferred from a design tool.
 
+Status on `chore/AICOMPUTE-design-wave2`: M1, M2a, M2b, M3, M5, M6 and M10 are fixed locally, with per-ticket commits and green gates. This audit remains the `origin/main` baseline, so its counts describe the pre-fix state.
+
 Fix branch in flight, not merged: `fix/AICOMPUTE-24-design-a11y-quick-fixes` (`08d68b7`) changes `--fg-dim`, adds a `focus-visible` ring, removes 14 `outline-none` declarations and adds a `prefers-reduced-motion` block. Every statement below describes `main`, where none of that exists yet.
 
 ## 1. UI stack and versions
