@@ -100,15 +100,6 @@ typography:
     fontSize: 11px
     fontWeight: 400
     lineHeight: 1.5
-rounded:
-  # Tailwind v4 default radius scale, as used in components.
-  sm: 0.25rem
-  DEFAULT: 0.25rem
-  md: 0.375rem
-  lg: 0.5rem
-  xl: 0.75rem
-  2xl: 1rem
-  full: 9999px
 spacing:
   # Tailwind v4 default 0.25rem step. Keys are the class suffix (p-2, gap-3, px-4).
   "0.5": 2px
@@ -123,6 +114,15 @@ spacing:
   "6": 24px
   "8": 32px
   container-max: 100rem
+rounded:
+  # Tailwind v4 default radius scale, as used in components.
+  sm: 0.25rem
+  DEFAULT: 0.25rem
+  md: 0.375rem
+  lg: 0.5rem
+  xl: 0.75rem
+  2xl: 1rem
+  full: 9999px
 components:
   # textColor is --on-accent (#06070c). Components still repeat the literal (34 uses)
   # instead of var(--on-accent). See Known mismatches M1.
@@ -313,6 +313,8 @@ components:
 
 ## Overview
 
+Shared Beinno basics (logo use, promo videos in English and Egyptian Arabic) apply as written in the `beinno-design-system` skill. The app currently ships no logo file of its own (`public/` holds only the Next.js starter SVGs); the wordmark is the text "AI Model **Router**" with the accent gradient on "Router".
+
 AI Model Router (repo `ai-computer`, app `apps/ai-model-router`, project ai-compute) is a single-operator admin console: one page for every AI provider, key and endpoint, a router that recommends a model per task, prompt logs and cost analytics. The user is a technical owner who reads dense tables, ids and dollar figures, so the tone is quiet, dark, data-first: near-black surfaces, one blue accent with a violet partner, monospaced numbers.
 
 Stack: Next.js 16.4, React 19.3, Tailwind CSS v4 (`@tailwindcss/postcss`), no component library. Token source files:
@@ -322,6 +324,13 @@ Stack: Next.js 16.4, React 19.3, Tailwind CSS v4 (`@tailwindcss/postcss`), no co
 - `src/components/ui.tsx`: shared primitives and `CHART_COLORS`.
 
 Theme: dark only. There is no light theme, no theme toggle and no `.dark` class. `color-scheme: dark` is set on `input, textarea, select`. Because the app has one theme, this file uses plain token names; if a light theme is ever added, add sibling `-light` tokens and a Light theme subsection (the Beinno convention is a suffix on the non-default theme).
+
+Screenshots (real in-repo captures at 1280x900, dark theme, LTR, copied from `docs/screenshots/` into `docs/design/`):
+
+- Hermes: ![Hermes panel, dark LTR](../../docs/design/01-hermes-dark-ltr.png)
+- Router: ![Router panel, dark LTR](../../docs/design/02-router-dark-ltr.png)
+- Analytics: ![Analytics panel, dark LTR](../../docs/design/03-analytics-dark-ltr.png)
+- Logs: ![Logs panel, dark LTR](../../docs/design/04-logs-dark-ltr.png)
 
 This file describes the code as it is on `main` at `da5d79d` (2026-11-29) plus the a11y fixes in this branch (`08d68b7`, PR #206). Gaps between the code and the rules below are listed under Known mismatches; this document records them, it does not fix them.
 
@@ -523,42 +532,54 @@ Target: WCAG 2.2 level AA, dark theme only, keyboard operable. Four criteria car
 - **2.4.7 Focus Visible, AA**: every keyboard-operable control shows a visible focus indicator.
 - **4.1.2 Name, Role, Value, A**: every control exposes an accessible name and role.
 
-Contrast, computed from the token hex values (solid backgrounds; translucent surfaces are composited further down).
+Contrast, computed from the token hex values (solid backgrounds; translucent surfaces are composited below). Theme is `Dark` for the app's own tokens and `Light (OS)` for the measured user-OS light form-control mismatch, since the app ships no light theme.
 
-| Foreground | Background | Ratio | AA normal text (4.5) | AA UI / large (3.0) |
+| Pair | Theme | Ratio | Required | Pass |
 |---|---|---|---|---|
-| fg #e8ecf5 | bg #07080c | 16.92 | pass | pass |
-| fg #e8ecf5 | panel #10131b | 15.69 | pass | pass |
-| fg #e8ecf5 | panel-2 #151925 | 14.82 | pass | pass |
-| fg-muted #8b94ad | bg | 6.61 | pass | pass |
-| fg-muted #8b94ad | panel | 6.13 | pass | pass |
-| fg-muted #8b94ad | panel-2 | 5.79 | pass | pass |
-| fg-dim #7d87a1 (this branch) | bg | 5.58 | pass | pass |
-| fg-dim #7d87a1 (this branch) | panel | 5.17 | pass | pass |
-| fg-dim #7d87a1 (this branch) | panel-2 | 4.89 | pass | pass |
-| #06070c | accent #6c8cff | 6.55 | pass | pass |
-| #06070c | accent-2 #a56cff | 5.93 | pass | pass |
-| accent #6c8cff | bg / panel / panel-2 | 6.51 / 6.04 / 5.71 | pass | pass |
-| accent-2 #a56cff | bg / panel / panel-2 | 5.90 / 5.47 / 5.17 | pass | pass |
-| good #3ddc97 | panel | 10.51 | pass | pass |
-| warn #ffb45c | panel | 10.55 | pass | pass |
-| bad #ff6b7e | panel | 6.77 | pass | pass |
-| fg #e8ecf5 | #ffffff (light-OS form controls) | 1.18 | **fail** | **fail** |
-| #ffffff | bad #ff6b7e (count bubble) | 2.74 | **fail** | **fail** |
-| #ffffff | indigo-600 #4f46e5 (Compare/Playground) | 6.29 | pass | pass |
-| border #212738 | panel | 1.25 | n/a | **fail** (input boundary) |
-| border #212738 | bg | 1.35 | n/a | **fail** |
+| fg #e8ecf5 / bg #07080c | Dark | 16.92 | 4.5 | pass |
+| fg #e8ecf5 / panel #10131b | Dark | 15.69 | 4.5 | pass |
+| fg #e8ecf5 / panel-2 #151925 | Dark | 14.82 | 4.5 | pass |
+| fg-muted #8b94ad / bg | Dark | 6.61 | 4.5 | pass |
+| fg-muted #8b94ad / panel | Dark | 6.13 | 4.5 | pass |
+| fg-muted #8b94ad / panel-2 | Dark | 5.79 | 4.5 | pass |
+| fg-dim #7d87a1 (this branch) / bg | Dark | 5.58 | 4.5 | pass |
+| fg-dim #7d87a1 (this branch) / panel | Dark | 5.17 | 4.5 | pass |
+| fg-dim #7d87a1 (this branch) / panel-2 | Dark | 4.89 | 4.5 | pass |
+| #06070c / accent #6c8cff | Dark | 6.55 | 4.5 | pass |
+| #06070c / accent-2 #a56cff | Dark | 5.93 | 4.5 | pass |
+| accent #6c8cff / bg, panel, panel-2 | Dark | 6.51 / 6.04 / 5.71 | 4.5 | pass |
+| accent-2 #a56cff / bg, panel, panel-2 | Dark | 5.90 / 5.47 / 5.17 | 4.5 | pass |
+| good #3ddc97 / panel | Dark | 10.51 | 4.5 | pass |
+| warn #ffb45c / panel | Dark | 10.55 | 4.5 | pass |
+| bad #ff6b7e / panel | Dark | 6.77 | 4.5 | pass |
+| fg #e8ecf5 / #ffffff (light-OS form controls) | Light (OS) | 1.18 | 4.5 | fail |
+| #ffffff / bad #ff6b7e (count bubble) | Light (OS) | 2.74 | 4.5 | fail |
+| #ffffff / indigo-600 #4f46e5 (Compare/Playground) | Light (OS) | 6.29 | 4.5 | pass |
+| border #212738 / panel | Dark | 1.25 | 3.0 | fail |
+| border #212738 / bg | Dark | 1.35 | 3.0 | fail |
 
 Translucent surfaces, composited over their parent as the code writes them (sRGB, hex of the result):
 
-| Surface in code | Composite | fg | fg-muted | fg-dim | fg-dim after `08d68b7` |
-|---|---|---|---|---|---|
-| card `panel`/80 over bg | #0e1118 | 15.96 | 6.24 | **3.25 fail** | 5.26 pass |
-| nav bar `panel`/60 over bg | #0c0f15 | 16.21 | 6.33 | **3.30 fail** | 5.35 pass |
-| toolbar input `panel`/70 over bg | #0d1016 | 16.08 | 6.28 | **3.27 fail** | 5.31 pass |
-| form input `panel-2`/60 over panel | #131721 | 15.14 | 5.92 | **3.08 fail** | 4.99 pass |
-| alert `bad`/10 over panel (bad text) | #281c25 | bad 5.97 | | | |
-| badge `warn`/15 over panel (warn text) | #342b25 | warn 7.86 | | | |
+| Pair | Theme | Ratio | Required | Pass |
+|---|---|---|---|---|
+| fg / card `panel`/80 over bg (#0e1118) | Dark | 15.96 | 4.5 | pass |
+| fg-muted / card `panel`/80 over bg (#0e1118) | Dark | 6.24 | 4.5 | pass |
+| fg-dim #5c657d / card `panel`/80 over bg (#0e1118) | Dark | 3.25 | 4.5 | fail |
+| fg-dim #7d87a1 / card `panel`/80 over bg (#0e1118) | Dark | 5.26 | 4.5 | pass |
+| fg / nav bar `panel`/60 over bg (#0c0f15) | Dark | 16.21 | 4.5 | pass |
+| fg-muted / nav bar `panel`/60 over bg (#0c0f15) | Dark | 6.33 | 4.5 | pass |
+| fg-dim #5c657d / nav bar `panel`/60 over bg (#0c0f15) | Dark | 3.30 | 4.5 | fail |
+| fg-dim #7d87a1 / nav bar `panel`/60 over bg (#0c0f15) | Dark | 5.35 | 4.5 | pass |
+| fg / toolbar input `panel`/70 over bg (#0d1016) | Dark | 16.08 | 4.5 | pass |
+| fg-muted / toolbar input `panel`/70 over bg (#0d1016) | Dark | 6.28 | 4.5 | pass |
+| fg-dim #5c657d / toolbar input `panel`/70 over bg (#0d1016) | Dark | 3.27 | 4.5 | fail |
+| fg-dim #7d87a1 / toolbar input `panel`/70 over bg (#0d1016) | Dark | 5.31 | 4.5 | pass |
+| fg / form input `panel-2`/60 over panel (#131721) | Dark | 15.14 | 4.5 | pass |
+| fg-muted / form input `panel-2`/60 over panel (#131721) | Dark | 5.92 | 4.5 | pass |
+| fg-dim #5c657d / form input `panel-2`/60 over panel (#131721) | Dark | 3.08 | 4.5 | fail |
+| fg-dim #7d87a1 / form input `panel-2`/60 over panel (#131721) | Dark | 4.99 | 4.5 | pass |
+| bad / alert `bad`/10 over panel (#281c25) | Dark | 5.97 | 4.5 | pass |
+| warn / badge `warn`/15 over panel (#342b25) | Dark | 7.86 | 4.5 | pass |
 
 fg-dim is used for small text (11px and 10px labels, table headers, placeholders, subtitles) and now clears 4.5:1 on every background token (lowest 4.89:1 on a solid panel-2, 4.99:1 on the composited form input). Input borders at 1.25:1 still do not meet the 3:1 non-text contrast for the field boundary; the fill difference (panel-2 on panel) is also low.
 
@@ -574,7 +595,7 @@ What that means for AA:
 - **Targets (2.5.8)**: compact buttons `px-3 py-1.5 text-xs` are about 28px tall, above the 24px minimum; text link buttons can fall below it.
 - **Reduced motion**: no `prefers-reduced-motion` rule on `main` (M8); the `@media (prefers-reduced-motion: reduce)` block is in this branch (AICOMPUTE-28).
 - **Not measured**: gradient text (wordmark) and the body radial gradients; both are decorative and sit behind panels. Tinted alert and badge text was measured on the composite, not through the blur.
-- **Screenshot evidence**: `docs/screenshots/01` to `05` at 1280x900, OS dark, LTR, captured from a production build at `22ad363` (main plus `08d68b7`); `06` records the light-OS `dark:` failure. No light theme and no RTL exist, so those screenshots cannot exist; 390px was not captured (M12).
+- **Screenshot evidence**: `docs/design/01` to `04` (copies of `docs/screenshots/01` to `04`, linked from Overview) at 1280x900, OS dark, LTR, captured from a production build at `22ad363` (main plus `08d68b7`); `06` records the light-OS `dark:` failure. No light theme and no RTL exist, so those screenshots cannot exist; 390px was not captured (M12).
 
 ## HARD RULES
 
@@ -587,8 +608,6 @@ What that means for AA:
 7. Radius, shadow, z-index and spacing use the Tailwind scales listed above; no arbitrary `rounded-[..]`, `shadow-[..]`, `z-[..]`.
 8. Icon-only buttons have an `aria-label`; every data view handles loading, empty and error states.
 9. Animations use `amr-in`, `amr-pulse` or the listed durations, and must respect the `prefers-reduced-motion` block in `globals.css` (M8, AICOMPUTE-28).
-
-Shared Beinno basics (logo use, promo videos in English and Egyptian Arabic) apply as written in the `beinno-design-system` skill. The app currently ships no logo file of its own (`public/` holds only the Next.js starter SVGs); the wordmark is the text "AI Model **Router**" with the accent gradient on "Router".
 
 ## Known mismatches
 
@@ -614,6 +633,8 @@ Code versus this spec, measured on `main` at `da5d79d` (2026-11-29), 144 source 
 Totals: 14 rows. Fixed in this branch (`08d68b7`, PR #206): M4, M7, M8, M9. Still open: 2 Blocker (M2b, M11), 4 Friction (M2a, M5, M6, M10), 4 Polish (M1, M3, M12, M13). Their Plane tickets stay open until this branch lands on `main`.
 
 Linter result, run from the repo root on this file on 2026-11-29 (`npx -y @google/design.md@0.4.0 lint apps/ai-model-router/DESIGN.md`): **0 errors, 2 warnings, 1 info**; it was 8 warnings while `fg-dim` was still #5c657d.
+
+Lint-gate: `npx -y @google/design.md lint apps/ai-model-router/DESIGN.md` must exit 0 with 0 errors on the final SHA before any gated merge.
 
 - Six `contrast-ratio` warnings cleared with the M7 fix: `components.card-header-subtitle`, `components.empty`, `components.nav-tab-hint`, `components.input-placeholder` and `components.table-header` reported 3.19:1 (#5c657d on #10131b) and `components.stat-label` reported 3.02:1 (#5c657d on #151925). At #7d87a1 every one of those pairs passes.
 - The remaining `contrast-ratio` warning is M11: `components.notification-count` puts `#ffffff` on `#ff6b7e` at 2.74:1.
