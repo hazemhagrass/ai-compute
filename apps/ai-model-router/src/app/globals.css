@@ -29,18 +29,6 @@
 }
 
 @theme inline {
-  --color-bg: var(--bg);
-  --color-panel: var(--panel);
-  --color-panel2: var(--panel-2);
-  --color-line: var(--border);
-  --color-fg: var(--fg);
-  --color-muted: var(--fg-muted);
-  --color-dim: var(--fg-dim);
-  --color-accent: var(--accent);
-  --color-accent2: var(--accent-2);
-  --color-good: var(--good);
-  --color-warn: var(--warn);
-  --color-bad: var(--bad);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
