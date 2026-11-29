@@ -7,6 +7,7 @@
   --panel-2: #151925;
   --border: #212738;
   --border-soft: #1a1f2e;
+  --border-hover: #2d364d;
   --fg: #e8ecf5;
   --fg-muted: #8b94ad;
   --fg-dim: #5c657d;
@@ -75,7 +76,7 @@ body {
   border: 2px solid var(--bg);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #2d364d;
+  background: var(--border-hover);
 }
 
 input,
