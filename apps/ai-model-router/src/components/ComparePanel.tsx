@@ -19,7 +19,7 @@ export default function ComparePanel({ models }: { models: Model[] }) {
           aria-label="Model A"
           value={view.draft.modelA}
           onChange={(e) => vm.setModelA(e.target.value)}
-          className="rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm dark:border-zinc-600 dark:bg-zinc-800"
+          className="rounded-lg border border-[var(--border)] bg-[var(--panel-2)] px-3 py-1.5 text-sm"
         >
           <option value="">Model A</option>
           {enabled.map((m) => (
@@ -32,7 +32,7 @@ export default function ComparePanel({ models }: { models: Model[] }) {
           aria-label="Model B"
           value={view.draft.modelB}
           onChange={(e) => vm.setModelB(e.target.value)}
-          className="rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm dark:border-zinc-600 dark:bg-zinc-800"
+          className="rounded-lg border border-[var(--border)] bg-[var(--panel-2)] px-3 py-1.5 text-sm"
         >
           <option value="">Model B</option>
           {enabled.map((m) => (
@@ -49,7 +49,7 @@ export default function ComparePanel({ models }: { models: Model[] }) {
         value={view.draft.prompt}
         onChange={(e) => vm.setPrompt(e.target.value)}
         placeholder="Prompt to send to both"
-        className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm dark:border-zinc-600 dark:bg-zinc-800"
+        className="w-full rounded-lg border border-[var(--border)] bg-[var(--panel-2)] px-3 py-1.5 text-sm"
       />
       <input
         type="text"
@@ -57,24 +57,24 @@ export default function ComparePanel({ models }: { models: Model[] }) {
         value={vm.view.system}
         onChange={(e) => vm.setSystem(e.target.value)}
         placeholder="System prompt (optional)"
-        className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm dark:border-zinc-600 dark:bg-zinc-800"
+        className="w-full rounded-lg border border-[var(--border)] bg-[var(--panel-2)] px-3 py-1.5 text-sm"
       />
 
       <div className="flex items-center gap-2">
         <button
           onClick={vm.run}
           disabled={view.busy || !view.resultReady}
-          className="rounded-lg bg-indigo-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+          className="rounded-lg bg-[var(--accent)] px-4 py-1.5 text-sm font-medium text-[var(--on-accent)] hover:opacity-90 disabled:opacity-50"
         >
           {view.busy ? "Comparing..." : "Run"}
         </button>
         {view.hint && (
-          <span className="text-xs text-zinc-500 dark:text-zinc-400">{view.hint}</span>
+          <span className="text-xs text-[var(--fg-muted)]">{view.hint}</span>
         )}
       </div>
 
       {view.error && (
-        <pre className="rounded-lg bg-red-50 p-3 text-xs whitespace-pre-wrap text-red-700 dark:bg-red-950 dark:text-red-300">
+        <pre className="rounded-lg bg-[var(--bad)]/10 p-3 text-xs whitespace-pre-wrap text-[var(--bad)]">
           {view.error}
         </pre>
       )}
@@ -90,22 +90,22 @@ function CompareResult({ result }: { result: CompareResponse }) {
       {[result.a, result.b].map((leg) => (
         <div
           key={leg.modelRowId}
-          className="rounded-lg border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-700 dark:bg-zinc-900"
+          className="rounded-lg border border-[var(--border)] bg-[var(--panel)] p-3"
         >
           <div className="flex items-baseline justify-between">
             <h4 className="text-sm font-semibold">{leg.label}</h4>
-            <span className="text-xs text-zinc-500 dark:text-zinc-400">
+            <span className="text-xs text-[var(--fg-muted)]">
               {leg.latencyMs}ms · {leg.totalTokens.toLocaleString()} tok · $
               {leg.costUsd.toFixed(4)}
               {leg.estimated && " (est.)"}
             </span>
           </div>
           {leg.ok ? (
-            <p className="mt-2 whitespace-pre-wrap text-sm text-zinc-700 dark:text-zinc-300">
+            <p className="mt-2 whitespace-pre-wrap text-sm text-[var(--fg)]">
               {leg.text}
             </p>
           ) : (
-            <p className="mt-2 text-sm text-red-600 dark:text-red-400">{leg.error}</p>
+            <p className="mt-2 text-sm text-[var(--bad)]">{leg.error}</p>
           )}
         </div>
       ))}

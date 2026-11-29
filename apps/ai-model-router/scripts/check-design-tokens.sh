@@ -11,11 +11,10 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-# Baselines measured on origin/main c8cc398 (hex: 37, all #06070c; off-palette: 81
-# across ComparePanel 33, PlaygroundPanel 38, DashboardPanel 4, SettingsPanel 4,
-# AppShell 1, LogsPanel 1). Lower only, never raise.
-HEX_BASELINE=37
-OFF_PALETTE_BASELINE=81
+# Baselines lowered by AICOMPUTE-45 after ComparePanel and PlaygroundPanel moved
+# to tokens (hex: 34, all #06070c; off-palette: 10). Lower only, never raise.
+HEX_BASELINE=34
+OFF_PALETTE_BASELINE=10
 
 HEX_RE='#[0-9a-fA-F]{3,8}\b'
 OFF_PALETTE_RE='\b(text|bg|border|ring)-(zinc|gray|slate|neutral|red|green|blue|white|black)(-[0-9]{2,3})?(/[0-9]+)?\b'
