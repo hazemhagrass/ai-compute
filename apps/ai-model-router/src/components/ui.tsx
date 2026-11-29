@@ -72,7 +72,7 @@ export function Button({
 }
 
 export const inputCls =
-  "w-full rounded-lg border border-[var(--border)] bg-[var(--panel-2)]/60 px-3 py-2 text-sm outline-none placeholder:text-[var(--fg-dim)] focus:border-[var(--accent)] disabled:opacity-40";
+  "w-full rounded-lg border border-[var(--border)] bg-[var(--panel-2)]/60 px-3 py-2 text-sm placeholder:text-[var(--fg-dim)] focus:border-[var(--accent)] disabled:opacity-40";
 
 export type InputVariant = "default" | "mono";
 
@@ -555,7 +555,7 @@ export function HourHistogram({
               style={{
                 height: `${Math.max(2, (calls / max) * 100)}%`,
                 background: calls
-                  ? "linear-gradient(180deg, var(--accent) 0%, var(--accent2) 100%)"
+                  ? "linear-gradient(180deg, var(--accent) 0%, var(--accent-2) 100%)"
                   : "var(--panel-2)",
                 opacity: calls ? 1 : 0.5,
               }}

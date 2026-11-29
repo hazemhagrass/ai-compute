@@ -11,8 +11,12 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-# Baselines lowered by AICOMPUTE-34, -22 and -26 (all zero).
-# Lower only, never raise.
+# Baselines on chore/AICOMPUTE-design-wave2 after merging origin/main d708cc6
+# (AICOMPUTE-45 had already taken raw hex from 37 to 34 and off-palette from 81
+# to 10). Wave 2 finishes the job: the last raw hex is the --on-accent definition
+# in globals.css (not scanned; .tsx only), the last off-palette class
+# (bg-emerald-500, pre-existing) is now var(--good), and no pixel text sizes are
+# left, so all three counts are zero. Lower only, never raise.
 HEX_BASELINE=0
 OFF_PALETTE_BASELINE=0
 PIXEL_TEXT_BASELINE=0
