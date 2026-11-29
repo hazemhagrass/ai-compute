@@ -3,9 +3,8 @@
 import { useMemo, useState } from "react";
 
 import PricingFreshnessBadge from "./PricingFreshnessBadge";
-import { Field, inputCls } from "./ProvidersPanel";
 import { api, apiWithMeta } from "./store";
-import { Card, Empty, fmtNum, fmtUsd } from "./ui";
+import { Card, Empty, Field, fmtNum, fmtUsd, inputCls } from "./ui";
 import type { Model, Provider } from "@/lib/types";
 
 const SKILL_AXES = [

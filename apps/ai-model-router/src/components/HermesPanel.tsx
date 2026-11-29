@@ -3,8 +3,7 @@
 import { useCallback, useEffect, useId, useState } from "react";
 
 import { api, ApiResponseError } from "./store";
-import { Card, Empty, fmtNum, fmtUsd } from "./ui";
-import { Field, inputCls } from "./ProvidersPanel";
+import { Card, Empty, Field, fmtNum, fmtUsd, inputCls } from "./ui";
 
 interface HermesProfileSummary {
   id: string;

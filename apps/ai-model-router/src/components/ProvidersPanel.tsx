@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { api } from "./store";
-import { Card, Empty } from "./ui";
+import { Card, Empty, Field, inputCls } from "./ui";
 import type { AuthType, Provider, ProviderKind } from "@/lib/types";
 
 const KINDS: { value: ProviderKind; label: string }[] = [
@@ -521,31 +521,6 @@ function ProviderForm({
         </button>
       </div>
     </Card>
-  );
-}
-
-export const inputCls =
-  "w-full rounded-lg border border-[var(--border)] bg-[var(--panel-2)]/60 px-3 py-2 text-sm outline-none placeholder:text-[var(--fg-dim)] focus:border-[var(--accent)] disabled:opacity-40";
-
-export function Field({
-  label,
-  hint,
-  className = "",
-  children,
-}: {
-  label: string;
-  hint?: string;
-  className?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <label className={`block ${className}`}>
-      <span className="text-[length:var(--text-2xs)] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
-        {label}
-      </span>
-      <div className="mt-1.5">{children}</div>
-      {hint && <p className="mt-1 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">{hint}</p>}
-    </label>
   );
 }
 
