@@ -632,9 +632,7 @@ Code versus this spec, measured on `main` at `da5d79d` (2026-11-29), 144 source 
 
 Totals: 14 rows. Fixed in this branch (`08d68b7`, PR #206): M4, M7, M8, M9. Still open: 2 Blocker (M2b, M11), 4 Friction (M2a, M5, M6, M10), 4 Polish (M1, M3, M12, M13). Their Plane tickets stay open until this branch lands on `main`.
 
-Linter result, run from the repo root on this file on 2026-11-29 (`npx -y @google/design.md@0.4.0 lint apps/ai-model-router/DESIGN.md`): **0 errors, 2 warnings, 1 info**; it was 8 warnings while `fg-dim` was still #5c657d.
-
-Lint-gate: `npx -y @google/design.md lint apps/ai-model-router/DESIGN.md` must exit 0 with 0 errors on the final SHA before any gated merge.
+Lint-gate: `npx -y @google/design.md@0.4.0 lint apps/ai-model-router/DESIGN.md`, run from the repo root, must exit 0 with 0 errors on the final SHA before any gated merge; current result (2026-12-01, this file): exit 0, **0 errors, 2 warnings, 1 info** (it was 8 warnings while `fg-dim` was still #5c657d).
 
 - Six `contrast-ratio` warnings cleared with the M7 fix: `components.card-header-subtitle`, `components.empty`, `components.nav-tab-hint`, `components.input-placeholder` and `components.table-header` reported 3.19:1 (#5c657d on #10131b) and `components.stat-label` reported 3.02:1 (#5c657d on #151925). At #7d87a1 every one of those pairs passes.
 - The remaining `contrast-ratio` warning is M11: `components.notification-count` puts `#ffffff` on `#ff6b7e` at 2.74:1.
