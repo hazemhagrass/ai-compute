@@ -1,6 +1,15 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type {
+  ButtonHTMLAttributes,
+  InputHTMLAttributes,
+  ReactNode,
+  SelectHTMLAttributes,
+  TableHTMLAttributes,
+  TdHTMLAttributes,
+  ThHTMLAttributes,
+  HTMLAttributes,
+} from "react";
 
 export const CHART_COLORS = [
   "var(--chart-1)",
@@ -12,6 +21,174 @@ export const CHART_COLORS = [
   "var(--chart-7)",
   "var(--chart-8)",
 ];
+
+export function cx(...parts: Array<string | false | null | undefined>): string {
+  return parts.filter(Boolean).join(" ");
+}
+
+export type ButtonVariant = "primary" | "secondary" | "danger" | "ghost" | "gradient";
+export type ButtonSize = "sm" | "md" | "lg";
+
+export const buttonBase =
+  "inline-flex items-center justify-center gap-1.5 font-medium transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:pointer-events-none disabled:opacity-50";
+
+export const buttonVariantClasses: Record<ButtonVariant, string> = {
+  primary: "bg-[var(--accent)] text-[var(--on-accent)] hover:opacity-90",
+  secondary: "border border-[var(--border)] hover:bg-[var(--panel-2)]",
+  danger: "border border-[var(--bad)]/40 text-[var(--bad)] hover:bg-[var(--bad)]/10",
+  ghost: "text-[var(--fg-muted)] hover:bg-[var(--panel-2)] hover:text-[var(--fg)]",
+  gradient:
+    "bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] text-[var(--on-accent)] hover:opacity-90",
+};
+
+export const buttonSizeClasses: Record<ButtonSize, string> = {
+  sm: "rounded-md px-2.5 py-1 text-xs",
+  md: "rounded-lg px-3 py-1.5 text-sm",
+  lg: "rounded-xl px-5 py-2.5 text-sm",
+};
+
+export function buttonClass({
+  variant = "primary",
+  size = "md",
+  className = "",
+}: {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  className?: string;
+} = {}): string {
+  return cx(buttonBase, buttonVariantClasses[variant], buttonSizeClasses[size], className);
+}
+
+export function Button({
+  variant = "primary",
+  size = "md",
+  className = "",
+  ...props
+}: ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+}) {
+  return <button type="button" className={buttonClass({ variant, size, className })} {...props} />;
+}
+
+export const inputCls =
+  "w-full rounded-lg border border-[var(--border)] bg-[var(--panel-2)]/60 px-3 py-2 text-sm placeholder:text-[var(--fg-dim)] focus:border-[var(--accent)] disabled:opacity-40";
+
+export type InputVariant = "default" | "mono";
+
+export const inputVariantClasses: Record<InputVariant, string> = {
+  default: inputCls,
+  mono: cx(inputCls, "font-mono"),
+};
+
+export function inputClass({
+  variant = "default",
+  className = "",
+}: {
+  variant?: InputVariant;
+  className?: string;
+} = {}): string {
+  return cx(inputVariantClasses[variant], className);
+}
+
+export function Input({
+  variant = "default",
+  className = "",
+  ...props
+}: InputHTMLAttributes<HTMLInputElement> & { variant?: InputVariant }) {
+  return <input className={inputClass({ variant, className })} {...props} />;
+}
+
+export function Select({
+  variant = "default",
+  className = "",
+  ...props
+}: SelectHTMLAttributes<HTMLSelectElement> & { variant?: InputVariant }) {
+  return <select className={inputClass({ variant, className })} {...props} />;
+}
+
+export function Field({
+  label,
+  hint,
+  className = "",
+  children,
+}: {
+  label: string;
+  hint?: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <label className={cx("block", className)}>
+      <span className="text-[length:var(--text-2xs)] font-medium uppercase tracking-wider text-[var(--fg-dim)]">
+        {label}
+      </span>
+      <div className="mt-1.5">{children}</div>
+      {hint && <p className="mt-1 text-[length:var(--text-2xs)] text-[var(--fg-dim)]">{hint}</p>}
+    </label>
+  );
+}
+
+export function Table({ className = "", ...props }: TableHTMLAttributes<HTMLTableElement>) {
+  return <table className={cx("w-full border-collapse text-left text-sm", className)} {...props} />;
+}
+
+export function Th({ className = "", ...props }: ThHTMLAttributes<HTMLTableCellElement>) {
+  return (
+    <th
+      className={cx(
+        "border-b border-[var(--border)] px-3 py-2 text-[length:var(--text-2xs)] font-medium uppercase tracking-wider text-[var(--fg-dim)]",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export function Td({ className = "", ...props }: TdHTMLAttributes<HTMLTableCellElement>) {
+  return <td className={cx("border-b border-[var(--border-soft)] px-3 py-2", className)} {...props} />;
+}
+
+export type BadgeTone = "default" | "accent" | "good" | "warn" | "bad";
+
+export const badgeToneClasses: Record<BadgeTone, string> = {
+  default: "bg-[var(--panel-2)] text-[var(--fg-muted)]",
+  accent: "bg-[var(--accent)]/15 text-[var(--accent)]",
+  good: "bg-[var(--good)]/15 text-[var(--good)]",
+  warn: "bg-[var(--warn)]/15 text-[var(--warn)]",
+  bad: "bg-[var(--bad)]/15 text-[var(--bad)]",
+};
+
+export function Badge({
+  tone = "default",
+  className = "",
+  ...props
+}: HTMLAttributes<HTMLSpanElement> & { tone?: BadgeTone }) {
+  return (
+    <span
+      className={cx(
+        "inline-flex items-center rounded-full px-2 py-0.5 text-[length:var(--text-2xs)] font-medium",
+        badgeToneClasses[tone],
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export function Dialog({ className = "", ...props }: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      className={cx(
+        "rounded-2xl border border-[var(--border)] bg-[var(--panel)] shadow-2xl",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
 
 export function fmtUsd(n: number): string {
   if (!n) return "$0";
@@ -83,7 +260,7 @@ export function Stat({
   }[tone];
   return (
     <div className="rounded-xl border border-[var(--border-soft)] bg-[var(--panel-2)]/60 px-4 py-3">
-      <div className="text-[11px] uppercase tracking-wider text-[var(--fg-dim)]">
+      <div className="text-[length:var(--text-2xs)] uppercase tracking-wider text-[var(--fg-dim)]">
         {label}
       </div>
       <div
@@ -92,7 +269,7 @@ export function Stat({
       >
         {value}
       </div>
-      {sub && <div className="mt-0.5 text-[11px] text-[var(--fg-muted)]">{sub}</div>}
+      {sub && <div className="mt-0.5 text-[length:var(--text-2xs)] text-[var(--fg-muted)]">{sub}</div>}
     </div>
   );
 }
@@ -179,7 +356,7 @@ export function Donut({
               x="50%"
               y="60%"
               textAnchor="middle"
-              className="fill-[var(--fg-dim)] text-[10px] uppercase tracking-wider"
+              className="fill-[var(--fg-dim)] text-[length:var(--text-2xs)] uppercase tracking-wider"
             >
               {centerLabel}
             </text>
@@ -348,7 +525,7 @@ export function AreaChart({
         ))}
       </svg>
 
-      <div className="mt-1 flex justify-between text-[10px] text-[var(--fg-dim)]">
+      <div className="mt-1 flex justify-between text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
         <span>{points[0].label}</span>
         <span>{points[points.length - 1].label}</span>
       </div>
@@ -383,7 +560,7 @@ export function HourHistogram({
                 opacity: calls ? 1 : 0.5,
               }}
             >
-              <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded-md border border-[var(--border)] bg-[var(--panel-2)] px-2 py-1 text-[10px] group-hover:block">
+              <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded-md border border-[var(--border)] bg-[var(--panel-2)] px-2 py-1 text-[length:var(--text-2xs)] group-hover:block">
                 {String(hour).padStart(2, "0")}:00 — {calls} calls ·{" "}
                 {fmtUsd(d?.costUsd ?? 0)}
               </span>
@@ -391,7 +568,7 @@ export function HourHistogram({
           );
         })}
       </div>
-      <div className="mt-1.5 flex justify-between text-[10px] text-[var(--fg-dim)]">
+      <div className="mt-1.5 flex justify-between text-[length:var(--text-2xs)] text-[var(--fg-dim)]">
         <span>00h</span>
         <span>06h</span>
         <span>12h</span>
