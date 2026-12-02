@@ -357,7 +357,7 @@ Background atmosphere: `body` has two fixed radial gradients built from rgba lit
 
 Families
 - **Geist** (`--font-geist-sans`, mapped to Tailwind `--font-sans`): all UI text. Body stack: `var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif`.
-- **Geist Mono** (`--font-geist-mono`, Tailwind `font-mono`): numbers, money, ids, model ids, timestamps, code and keys (95 uses, tests excluded), usually with `tabular-nums` (16 uses).
+- **Geist Mono** (`--font-geist-mono`, Tailwind `font-mono`): numbers, money, ids, model ids, timestamps, code and keys (94 uses, tests excluded), usually with `tabular-nums` (16 uses).
 - Both are loaded with `next/font/google`, subset `latin`, variable font. `<html>` has `antialiased`. No other fonts, no Arabic font.
 
 Scale in use (six steps: 11, 12, 14, 18, 20 and 24px)
@@ -413,7 +413,7 @@ Nesting rule in practice: outer container one step larger than its children (Car
 
 ## Components
 
-All shared primitives are in `src/components/ui.tsx`. The `ui.tsx` primitives in place: `Button`, `Input`, `Select`, `Field`, `Table`, `Th`, `Td`, `Badge`, `Dialog`, `Card`, `Stat`, `Empty`, the chart primitives (`Donut`, `BarList`, `AreaChart`, `HourHistogram`, `ContextGauge`) and `CHART_COLORS`. Adoption is partial: `Field` and `inputCls` are adopted (47 `<Field>` uses, 53 `inputCls` uses), as are `Card` (42 uses), `Stat` (5) and `Empty` (32); `Button`, `Input`, `Select`, `Badge`, `Table`/`Th`/`Td` and `Dialog` are defined but not used (the 97 buttons, 84 inputs, 24 selects and 14 tables are still hand-written, and the only dialog is hand-written in `LogsPanel.tsx`); no `Toast` exists yet. Panels are in `src/components/*Panel.tsx`; the shell is `src/components/AppShell.tsx`; toast state is `useToasts` in `src/components/store.ts`. There are 97 `<button>`, 84 `<input>`, 24 `<select>`, 4 `<textarea>` and 14 `<table>` elements in the codebase, most still inline.
+All shared primitives are in `src/components/ui.tsx`. The `ui.tsx` primitives in place: `Button`, `Input`, `Select`, `Field`, `Table`, `Th`, `Td`, `Badge`, `Dialog`, `Card`, `Stat`, `Empty`, the chart primitives (`Donut`, `BarList`, `AreaChart`, `HourHistogram`, `ContextGauge`) and `CHART_COLORS`. Adoption is partial: `Field` and `inputCls` are adopted (47 `<Field>` uses, 53 `inputCls` uses), as are `Card` (55 uses), `Stat` (11) and `Empty` (32); `Button`, `Input`, `Select`, `Badge`, `Table`/`Th`/`Td` and `Dialog` are defined but not used (the 97 buttons, 84 inputs, 24 selects and 14 tables are still hand-written, and the only dialog is hand-written in `LogsPanel.tsx`); no `Toast` exists yet. Panels are in `src/components/*Panel.tsx`; the shell is `src/components/AppShell.tsx`; toast state is `useToasts` in `src/components/store.ts`. There are 97 `<button>`, 84 `<input>`, 24 `<select>`, 4 `<textarea>` and 14 `<table>` elements in the codebase, most still inline.
 
 ### Card (`ui.tsx`, `Card`)
 Props: `title`, `subtitle`, `action`, `className`. `rounded-2xl border border-[var(--border)] bg-[var(--panel)]/80 backdrop-blur-sm`; optional header `border-b border-[var(--border-soft)] px-5 py-3.5` with `text-sm font-semibold tracking-tight` title and `text-xs` fg-dim subtitle; body `p-5`.
@@ -611,7 +611,7 @@ Status on `main` at `5680264` (2026-12-01), after wave 2 (PR #209, #210, #211): 
 
 Totals: 14 rows. Fixed on `main` at `5680264`: M1, M2a, M2b, M3, M4, M6, M7, M8, M9, M10. Partly met: M5 (primitives landed, only `Field` and `inputCls` adopted). Still open: 1 Blocker (M11), the evidence-only M12, and M13, where `--bg-soft` is kept on purpose because the contrast suite asserts on it. Their Plane tickets stay open until the fix lands on `main`.
 
-Lint-gate: `npx -y @google/design.md@0.4.0 lint apps/ai-model-router/DESIGN.md`, run from the repo root, must exit 0 with 0 errors on the final SHA before any gated merge; current result (2026-12-01, this file): exit 0, **0 errors, 2 warnings, 1 info** (it was 8 warnings while `fg-dim` was still #5c657d).
+Lint-gate: `npx -y @google/design.md@0.4.0 lint apps/ai-model-router/DESIGN.md`, run from the repo root, must exit 0 with 0 errors on the final SHA before any gated merge; current result (2026-12-02, this file): exit 0, **0 errors, 3 warnings, 1 info** (it was 8 warnings while `fg-dim` was still #5c657d).
 
 - Six `contrast-ratio` warnings cleared with the M7 fix: `components.card-header-subtitle`, `components.empty`, `components.nav-tab-hint`, `components.input-placeholder` and `components.table-header` reported 3.19:1 (#5c657d on #10131b) and `components.stat-label` reported 3.02:1 (#5c657d on #151925). At #7d87a1 every one of those pairs passes.
 - The remaining `contrast-ratio` warning is gone: `components.notification-count` now uses `#06070c` on `#ff6b7e` at 7.34:1.
