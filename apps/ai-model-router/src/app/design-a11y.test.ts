@@ -106,4 +106,52 @@ describe("design accessibility fixes", () => {
     expect(block).toContain("animation: none !important");
     expect(block).toContain("transition: none !important");
   });
+
+  it("gives the AppShell nav tablist and tab semantics with arrow-key navigation", () => {
+    const appShell = readFileSync(join(srcDir, "components/AppShell.tsx"), "utf8");
+    const nav = appShell.match(/<nav[\s\S]*?<\/nav>/)?.[0] ?? "";
+    expect(nav).not.toBe("");
+    expect(nav).toContain('role="tablist"');
+    expect(nav).toContain('aria-label="App sections"');
+    expect(nav).toContain('role="tab"');
+    expect(nav).toContain("aria-selected={tab === t.id}");
+    expect(nav).toContain("tabIndex={tab === t.id ? 0 : -1}");
+    expect(nav).toContain("onKeyDown={handleTablistKeyDown}");
+
+    const handler =
+      appShell.match(/function handleTablistKeyDown[\s\S]*?\n\}/)?.[0] ?? "";
+    expect(handler).not.toBe("");
+    for (const key of ["ArrowRight", "ArrowLeft", "Home", "End"]) {
+      expect(handler).toContain(`"${key}"`);
+    }
+    expect(handler).toContain("event.preventDefault()");
+    expect(handler).toContain("setTab(nextTab.id)");
+    expect(handler).toContain("tabRefs.current.get(nextTab.id)?.focus()");
+  });
+
+  it("makes the log-detail dialog modal with Escape close, focus trap and focus return", () => {
+    const logsPanel = readFileSync(join(srcDir, "components/LogsPanel.tsx"), "utf8");
+    const dialog = logsPanel.match(/<div[\s\S]*?role="dialog"[\s\S]*?<\/header>/)?.[0] ?? "";
+    expect(dialog).toContain('role="dialog"');
+    expect(dialog).toContain('aria-modal="true"');
+    expect(dialog).toContain("aria-label={`Log details for ${e.modelLabel}`}");
+
+    const effect = logsPanel.match(/const dialogRef[\s\S]*?\n  \}, \[\]\);/)?.[0] ?? "";
+    expect(effect).toContain('"Escape"');
+    expect(effect).toContain("onCloseRef.current()");
+    expect(effect).toContain('"Tab"');
+    expect(effect).toContain("dialog.contains(active)");
+    expect(effect).toContain("last.focus()");
+    expect(effect).toContain("first.focus()");
+    expect(effect).toContain("previouslyFocused?.focus()");
+    expect(effect).toContain('querySelectorAll<HTMLElement>(');
+  });
+
+  it("announces toasts through a polite live region", () => {
+    const appShell = readFileSync(join(srcDir, "components/AppShell.tsx"), "utf8");
+    const container =
+      appShell.match(/<div[^>]*>\s*\{toasts\.map/)?.[0] ?? "";
+    expect(container).toContain('role="status"');
+    expect(container).toContain('aria-live="polite"');
+  });
 });

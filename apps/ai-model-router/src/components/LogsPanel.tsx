@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { api } from "./store";
 import { Card, Empty, fmtNum, fmtPct, fmtUsd } from "./ui";
@@ -268,12 +268,70 @@ function LogDetail({
   onClose: () => void;
   onDelete: (id: number) => void;
 }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+    const focusable = () =>
+      Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => !el.hasAttribute("disabled") && el.offsetParent !== null);
+
+    focusable()[0]?.focus();
+
+    function onKeyDown(ev: KeyboardEvent) {
+      if (!dialog) return;
+      if (ev.key === "Escape") {
+        ev.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (ev.key !== "Tab") return;
+      const items = focusable();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      const outside = !(active instanceof Node) || !dialog.contains(active);
+      if (ev.shiftKey) {
+        if (active === first || outside) {
+          ev.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || outside) {
+        ev.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      previouslyFocused?.focus();
+    };
+  }, []);
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-start justify-center overflow-auto bg-[var(--overlay)] p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Log details for ${e.modelLabel}`}
         className="amr-in mt-8 w-full max-w-3xl rounded-2xl border border-[var(--border)] bg-[var(--panel)] shadow-2xl"
         onClick={(ev) => ev.stopPropagation()}
       >
