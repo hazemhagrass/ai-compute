@@ -361,7 +361,7 @@ Background atmosphere: `body` has two fixed radial gradients built from rgba lit
 
 Families
 - **Geist** (`--font-geist-sans`, mapped to Tailwind `--font-sans`): all UI text. Body stack: `var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif`.
-- **Geist Mono** (`--font-geist-mono`, Tailwind `font-mono`): numbers, money, ids, model ids, timestamps, code and keys (93 uses), usually with `tabular-nums` (16 uses).
+- **Geist Mono** (`--font-geist-mono`, Tailwind `font-mono`): numbers, money, ids, model ids, timestamps, code and keys (95 uses, tests excluded), usually with `tabular-nums` (16 uses).
 - Both are loaded with `next/font/google`, subset `latin`, variable font. `<html>` has `antialiased`. No other fonts, no Arabic font.
 
 Scale in use (four steps: 11, 12, 14 and 24px)
@@ -501,7 +501,7 @@ Defined in `globals.css`:
 - `.amr-in`: keyframes `amr-fade-up` (opacity 0 to 1, translateY 6px to 0), `0.28s ease-out both`. Used on the main panel, toasts, dialog and `BarList` rows (with a 30ms stagger via `animationDelay`). 7 uses.
 - `.amr-pulse`: opacity 1 to 0.45, `1.4s ease-in-out infinite`. Used for "syncing…" and live states. 4 uses.
 
-In components: `transition-colors` / `transition-opacity` / `transition-all` / `transition-[width]` (13 `transition` uses) with Tailwind default 150ms, `duration-300` (histogram bars) and `duration-500 ease-out` (bar and progress widths), one `animate-pulse`.
+In components: `transition-colors` / `transition-opacity` / `transition-all` / `transition-[width]` (14 `transition` uses) with Tailwind default 150ms, `duration-300` (histogram bars) and `duration-500 ease-out` (bar and progress widths), one `animate-pulse`.
 
 Reduced motion: the `@media (prefers-reduced-motion: reduce)` block in `globals.css` disables `.amr-in`, `.amr-pulse`, `animate-pulse` and all transitions (AICOMPUTE-28). `main` before this branch had no such rule and played everything regardless of the OS setting (M8). Allowed durations when the preference is not set: 150ms (Tailwind default), 280ms (`amr-in`), 300ms, 500ms, 1.4s (pulse loop). Easing: `ease-out` for entrances, `ease-in-out` for loops.
 
