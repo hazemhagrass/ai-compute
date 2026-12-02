@@ -326,7 +326,7 @@ Stack: Next.js 16.4, React 19.3, Tailwind CSS v4 (`@tailwindcss/postcss`), no co
 
 Theme: dark only. There is no light theme, no theme toggle and no `.dark` class. `color-scheme: dark` is set on `input, textarea, select`. Because the app has one theme, this file uses plain token names; if a light theme is ever added, add sibling `-light` tokens and a Light theme subsection (the Beinno convention is a suffix on the non-default theme).
 
-Screenshots: the four PNGs under `docs/design/` are copies of `docs/screenshots/01` to `04`, captured at commit `22ad363` (2026-11-28), which predates wave 2: they show the app before `--on-accent`, the `border-hover` token, the `Field`/`inputCls` primitives and the `--text-2xs` scale. They are kept as a visual reference only and do not show the current build. They were captured at 1280x900, dark theme, LTR. No light theme or RTL exists, so light and RTL captures cannot exist; 390px was not captured.
+Screenshots: the four PNGs under `docs/design/` are copies of `docs/screenshots/01` to `04`, first committed in `fb0e342` (2026-11-29), before wave 2 (`2b40ca2`) landed: they predate the `border-hover` token, the `--text-2xs` scale, the move of the `Field`/`inputCls` primitives into `ui.tsx` and the wider use of `--on-accent`. They are kept as a visual reference only and do not show the current build. They were captured at 1280x900, dark theme, LTR. No light theme or RTL exists, so light and RTL captures cannot exist; 390px was not captured.
 
 This file describes the code as it is on `main` at `5680264` (2026-12-01), after PR #209 (a11y), PR #210 (primitives) and PR #211 (pixel text) and after wave 2 (M1, M2a, M3, M6, M10). Gaps between the code and the rules below are listed under Known mismatches; this document records them, it does not fix them.
 
@@ -586,7 +586,7 @@ What that means for AA:
 - **Targets (2.5.8)**: compact buttons `px-3 py-1.5 text-xs` are about 28px tall, above the 24px minimum; text link buttons can fall below it.
 - **Reduced motion**: no `prefers-reduced-motion` rule on `main` (M8); the `@media (prefers-reduced-motion: reduce)` block is in this branch (AICOMPUTE-28).
 - **Not measured**: gradient text (wordmark) and the body radial gradients; both are decorative and sit behind panels. Tinted alert and badge text was measured on the composite, not through the blur.
-- **Screenshot evidence**: `docs/design/01` to `04` are copies of `docs/screenshots/01` to `04`, captured at `22ad363` (2026-11-28), which predates wave 2; they do not show `--on-accent`, `--border-hover`, the `Field`/`inputCls` primitives or the `--text-2xs` scale. `06` records the light-OS `dark:` failure. No light theme and no RTL exist, so those screenshots cannot exist; 390px was not captured (M12).
+- **Screenshot evidence**: `docs/design/01` to `04` are copies of `docs/screenshots/01` to `04`, first committed in `fb0e342` (2026-11-29), before wave 2 (`2b40ca2`); they predate `--border-hover`, the `--text-2xs` scale, the move of the `Field`/`inputCls` primitives into `ui.tsx` and the wider use of `--on-accent`. `06` records the light-OS `dark:` failure. No light theme and no RTL exist, so those screenshots cannot exist; 390px was not captured (M12).
 
 ## HARD RULES
 
