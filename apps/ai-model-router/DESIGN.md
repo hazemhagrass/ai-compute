@@ -125,8 +125,8 @@ rounded:
   2xl: 1rem
   full: 9999px
 components:
-  # textColor is --on-accent (#06070c). Components still repeat the literal (34 uses)
-  # instead of var(--on-accent). See Known mismatches M1.
+  # textColor is --on-accent (#06070c). Components use var(--on-accent) (43 uses,
+  # 0 raw literals) since wave 2. See Known mismatches M1.
   app-background:
     backgroundColor: "{colors.bg}"
     textColor: "{colors.fg}"
@@ -608,7 +608,7 @@ Status on `main` at `5680264` (2026-12-01), after wave 2 (PR #209, #210, #211): 
 
 | ID | Severity | Mismatch | Where (file:line) | Proposed fix | Plane |
 |---|---|---|---|---|---|
-| M1 | Polish | Text on accent is the raw literal `#06070c` (34 uses) although `--on-accent` is defined and used 6 times | `globals.css:14` defines it; `AppShell.tsx:84,91`; `LoginForm.tsx:108`; `ProvidersPanel.tsx:121,512`; `ModelsPanel.tsx:243,447,679`; `HermesPanel.tsx` 17; `RouterPanel.tsx` 5; `AnalyticsPanel.tsx` 2; `DashboardPanel.tsx` 1; `SettingsPanel.tsx` 1 | Replace the literals with `var(--on-accent)` | AICOMPUTE-34 |
+| M1 | Polish | Fixed (AICOMPUTE-34, wave 2 `2b40ca2`): text on accent was the raw literal `#06070c` in 34 places although `--on-accent` was defined; components now have 0 raw literals and 43 `var(--on-accent)` uses | `globals.css:15` defines it; `HermesPanel.tsx` 17; `RouterPanel.tsx` 5; `SettingsPanel.tsx` 5; `AppShell.tsx` 3; `ModelsPanel.tsx` 3; `AnalyticsPanel.tsx` 2; `ProvidersPanel.tsx` 2; `ui.tsx` 2; `ComparePanel.tsx`, `DashboardPanel.tsx`, `LoginForm.tsx`, `PlaygroundPanel.tsx` 1 each | Done: the literals were replaced with `var(--on-accent)` | AICOMPUTE-34 |
 | M2a | Friction | Off-palette Tailwind colours: 10 uses of zinc, gray, slate, red, green, blue, white, black (was 81; AICOMPUTE-45 removed the 71 in `ComparePanel` 33 + `PlaygroundPanel` 38) | `DashboardPanel.tsx` 4; `SettingsPanel.tsx` 4; `AppShell.tsx:249`; `LogsPanel.tsx:267` | Restyle with tokens (input, button-primary, bad/good/warn) | AICOMPUTE-22 |
 | M2b | Blocker | Fixed (AICOMPUTE-45, this branch): 36 `dark:` variants followed the OS `prefers-color-scheme` in Tailwind v4, so a light OS put white form controls on the dark page: fg on white measured 1.18:1 | `PlaygroundPanel.tsx` 20 (`:193`); `ComparePanel.tsx` 16 (`:22`); evidence `docs/screenshots/06-compare-light-os-mismatch.png` | The `dark:` pairs are gone (0 left in `src`): inputs are `border-[var(--border)] bg-[var(--panel-2)]`, primary buttons `bg-[var(--accent)] text-[var(--on-accent)]`, body/helper text `var(--fg)` / `var(--fg-muted)`, errors and roles `var(--bad)` / `var(--good)` | AICOMPUTE-45 |
 | M3 | Polish | Scrollbar thumb hover is the raw value `#2d364d` | `globals.css:76` | Add a token (for example `--border-strong`) | AICOMPUTE-23 |
