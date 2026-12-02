@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 import AnalyticsPanel from "@/components/AnalyticsPanel";
 import ComparePanel from "@/components/ComparePanel";
@@ -42,6 +42,38 @@ export default function AppShell({ initial }: { initial: InitialData }) {
   const { toasts, push } = useToasts();
 
   const keyed = providers.filter((p) => p.hasKey || p.authType === "none").length;
+  const tabRefs = useRef<Map<TabId, HTMLButtonElement | null>>(new Map());
+
+  function handleTablistKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (
+      event.key !== "ArrowRight" &&
+      event.key !== "ArrowLeft" &&
+      event.key !== "Home" &&
+      event.key !== "End"
+    ) {
+      return;
+    }
+    if (
+      !(event.target instanceof HTMLElement) ||
+      event.target.getAttribute("role") !== "tab"
+    ) {
+      return;
+    }
+    event.preventDefault();
+    const count = TABS.length;
+    const active = TABS.findIndex((t) => t.id === tab);
+    const next =
+      event.key === "ArrowRight"
+        ? (active + 1) % count
+        : event.key === "ArrowLeft"
+          ? (active - 1 + count) % count
+          : event.key === "Home"
+            ? 0
+            : count - 1;
+    const nextTab = TABS[next];
+    setTab(nextTab.id);
+    tabRefs.current.get(nextTab.id)?.focus();
+  }
 
   return (
     <div className="mx-auto w-full max-w-[100rem] flex-1 px-4 py-6 sm:px-6 lg:px-8">
@@ -74,10 +106,22 @@ export default function AppShell({ initial }: { initial: InitialData }) {
         </div>
       </header>
 
-      <nav className="mb-6 flex gap-1 overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--panel)]/60 p-1.5">
+      <nav
+        role="tablist"
+        aria-label="App sections"
+        className="mb-6 flex gap-1 overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--panel)]/60 p-1.5"
+        onKeyDown={handleTablistKeyDown}
+      >
         {TABS.map((t) => (
           <button
             key={t.id}
+            ref={(el) => {
+              tabRefs.current.set(t.id, el);
+            }}
+            id={`tab-${t.id}`}
+            role="tab"
+            aria-selected={tab === t.id}
+            tabIndex={tab === t.id ? 0 : -1}
             onClick={() => setTab(t.id)}
             className={`group shrink-0 rounded-lg px-4 py-2.5 text-left transition-colors ${
               tab === t.id
@@ -145,7 +189,11 @@ export default function AppShell({ initial }: { initial: InitialData }) {
         )}
       </main>
 
-      <div className="pointer-events-none fixed bottom-5 right-5 z-50 flex flex-col gap-2">
+      <div
+        role="status"
+        aria-live="polite"
+        className="pointer-events-none fixed bottom-5 right-5 z-50 flex flex-col gap-2"
+      >
         {toasts.map((t) => (
           <div
             key={t.id}
