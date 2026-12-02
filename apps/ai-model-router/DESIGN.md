@@ -20,6 +20,7 @@ colors:
   good: "#3ddc97"
   warn: "#ffb45c"
   bad: "#ff6b7e"
+  overlay: "#000000b3"
   chart-1: "#6c8cff"
   chart-2: "#a56cff"
   chart-3: "#3ddc97"
@@ -86,11 +87,6 @@ typography:
     fontWeight: 400
     lineHeight: 1rem
     fontFeature: "\"tnum\""
-  mono-11px:
-    fontFamily: Geist Mono
-    fontSize: 11px
-    fontWeight: 400
-    lineHeight: 1.5
 spacing:
   # Tailwind v4 default 0.25rem step. Keys are the class suffix (p-2, gap-3, px-4).
   "0.5": 2px
@@ -364,7 +360,7 @@ Families
 - **Geist Mono** (`--font-geist-mono`, Tailwind `font-mono`): numbers, money, ids, model ids, timestamps, code and keys (95 uses, tests excluded), usually with `tabular-nums` (16 uses).
 - Both are loaded with `next/font/google`, subset `latin`, variable font. `<html>` has `antialiased`. No other fonts, no Arabic font.
 
-Scale in use (four steps: 11, 12, 14 and 24px)
+Scale in use (six steps: 11, 12, 14, 18, 20 and 24px)
 
 | Class | Size / line height | Uses | Role |
 |---|---|---|---|
@@ -455,7 +451,7 @@ States: hover is opacity 90% (primary) or panel-2 fill (secondary); disabled is 
 ### Form fields (inline)
 - Form input: `mt-1.5 w-full rounded-lg border border-[var(--border)] bg-[var(--panel-2)]/60 px-3 py-2.5 text-sm focus:border-[var(--accent)]`; mono variant for keys and ids.
 - Toolbar input / select: `rounded-xl border bg-[var(--panel)]/70 px-4 py-2.5 text-sm placeholder:text-[var(--fg-dim)] focus:border-[var(--accent)]`.
-- Label: wrapping `<label>` with the caps label span above the field (implicit association). Help text `text-[11px]` fg-dim. Error: `rounded-lg border-[var(--bad)]/40 bg-[var(--bad)]/10 px-3 py-2 text-xs text-[var(--bad)]`.
+- Label: wrapping `<label>` with the caps label span above the field (implicit association). Help text `text-[length:var(--text-2xs)] text-[var(--fg-dim)]`. Error: `rounded-lg border-[var(--bad)]/40 bg-[var(--bad)]/10 px-3 py-2 text-xs text-[var(--bad)]`.
 - Range: native, `accent-color: var(--accent)`.
 - Focus: the border changes to accent, and one shared `globals.css` rule draws a 2px accent `focus-visible` ring with a 2px offset on buttons, tabs, links, inputs, selects and textareas (0 `outline-none`, AICOMPUTE-29). Accent on panel is 6.04:1, so the colour itself clears 3:1, and the offset puts the ring over the surrounding surface.
 
@@ -474,7 +470,7 @@ Fixed `bottom-5 right-5 z-50`, stack `gap-2`. Each: `amr-in max-w-sm rounded-xl 
 - Do: call `onToast` / `push` from panels. Don't: build another toast layer.
 
 ### Dialog (`LogsPanel.tsx`, log detail)
-Scrim `fixed inset-0 z-50 bg-black/70 p-4 backdrop-blur-sm`, closes on scrim click. Panel `amr-in mt-8 w-full max-w-3xl rounded-2xl border bg-[var(--panel)] shadow-2xl`, header like Card. No `role="dialog"`, `aria-modal`, Escape handling or focus trap. It is the only dialog.
+Scrim `fixed inset-0 z-50 flex items-start justify-center overflow-auto bg-[var(--overlay)] p-4 backdrop-blur-sm`, closes on scrim click. Panel `amr-in mt-8 w-full max-w-3xl rounded-2xl border bg-[var(--panel)] shadow-2xl`, header like Card. No `role="dialog"`, `aria-modal`, Escape handling or focus trap. It is the only dialog.
 
 ### Notification menu (`AppShell.tsx`, `NotificationBell`)
 Popover `absolute right-0 z-40 mt-2 w-80 rounded-xl border bg-[var(--panel)] p-2 shadow-xl`, items `rounded-lg px-2.5 py-2 text-xs hover:bg-[var(--panel-2)]`, read items fg-dim. Closes on outside mousedown; no Escape, no menu roles.
@@ -535,7 +531,7 @@ Contrast, computed from the token hex values (solid backgrounds; translucent sur
 | warn #ffb45c / panel | Dark | 10.55 | 4.5 | pass |
 | bad #ff6b7e / panel | Dark | 6.77 | 4.5 | pass |
 | fg #e8ecf5 / #ffffff (light-OS form controls) | Light (OS) | 1.18 | 4.5 | fail |
-| #06070c / bad #ff6b7e (count bubble) | Light (OS) | 7.34 | 4.5 | pass |
+| #06070c / bad #ff6b7e (count bubble) | Dark | 7.34 | 4.5 | pass |
 | border #212738 / panel | Dark | 1.25 | 3.0 | fail |
 | border #212738 / bg | Dark | 1.35 | 3.0 | fail |
 
@@ -603,9 +599,9 @@ Status on `main` at `5680264` (2026-12-01), after wave 2 (PR #209, #210, #211): 
 | M2b | Blocker | Fixed (AICOMPUTE-45, this branch): 36 `dark:` variants followed the OS `prefers-color-scheme` in Tailwind v4, so a light OS put white form controls on the dark page: fg on white measured 1.18:1 | `PlaygroundPanel.tsx` 20 (`:193`); `ComparePanel.tsx` 16 (`:22`); evidence `docs/screenshots/06-compare-light-os-mismatch.png` | The `dark:` pairs are gone (0 left in `src`): inputs are `border-[var(--border)] bg-[var(--panel-2)]`, primary buttons `bg-[var(--accent)] text-[var(--on-accent)]`, body/helper text `var(--fg)` / `var(--fg-muted)`, errors and roles `var(--bad)` / `var(--good)` | AICOMPUTE-45 |
 | M3 | Polish | Fixed (AICOMPUTE-23, wave 2 `2b40ca2`): the scrollbar thumb hover was the raw value `#2d364d` | `globals.css:89` (at `2b40ca2^`); the hover is now `var(--border-hover)` at `globals.css:80`, token defined at `globals.css:10` | Done: the raw value became the `--border-hover` token | AICOMPUTE-23 |
 | M4 | Blocker | Fixed (AICOMPUTE-24, this branch): `HourHistogram` used `var(--accent2)`, which is undefined (the variable is `--accent-2`), so the bar gradient was invalid and bars with calls rendered unfilled | `ui.tsx:381` | Uses `var(--accent-2)`; fixed in `08d68b7` | AICOMPUTE-24 |
-| M5 | Friction | No shared Button, Input, Select, Table, Badge, Dialog or Toast primitive; 97 buttons, 84 inputs, 24 selects, 14 tables styled inline | all panels; heaviest in `HermesPanel.tsx`, `ModelsPanel.tsx`, `ProvidersPanel.tsx`, `ComparePanel.tsx`, `PlaygroundPanel.tsx` | Extract primitives into `ui.tsx` over time | AICOMPUTE-25 |
+| M5 | Friction | The primitives in `ui.tsx` exist (Button `:62`, Input `:94`, Select `:102`, Table `:132`, Badge `:162`, Dialog `:179`) but inline styling still dominates: 97 buttons, 84 inputs, 24 selects, 14 tables styled inline; `Toast` is the missing primitive | all panels; heaviest in `HermesPanel.tsx`, `ModelsPanel.tsx`, `ProvidersPanel.tsx`, `ComparePanel.tsx`, `PlaygroundPanel.tsx` | Adopt the primitives over time and add `Toast` | AICOMPUTE-25 |
 | M6 | Friction | Fixed (AICOMPUTE-26, wave 2 `2b40ca2`): pixel font sizes 9/10/11px in 90 places with no named token, and 9px and 10px below a comfortable reading size | `HermesPanel.tsx` 39; `RouterPanel.tsx` 13; `ProvidersPanel.tsx` 9; `LogsPanel.tsx` 9 (all at `2b40ca2^`); `globals.css:21` defines `--text-2xs` (0.6875rem, 11px) | Done: the sizes became the `--text-2xs` scale (92 uses); 0 raw pixel font sizes remain (ratchet baseline 0) | AICOMPUTE-26 |
-| M7 | Blocker | Fixed (AICOMPUTE-27, this branch): fg-dim #5c657d failed AA for text at 3.44:1 on bg, 3.19:1 on panel, 3.02:1 on panel-2, 3.25:1 composited on a card | `globals.css:12`; used for 10px and 11px labels, table headers, placeholders, subtitles | `--fg-dim` is now #7d87a1 (5.58 / 5.17 / 4.89, 4.99 or better composited); fixed in `08d68b7` | AICOMPUTE-27 |
+| M7 | Blocker | Fixed (AICOMPUTE-27, this branch): fg-dim #5c657d failed AA for text at 3.44:1 on bg, 3.19:1 on panel, 3.02:1 on panel-2, 3.25:1 composited on a card | `globals.css:13`; used for 10px and 11px labels, table headers, placeholders, subtitles | `--fg-dim` is now #7d87a1 (5.58 / 5.17 / 4.89, 4.99 or better composited); fixed in `08d68b7` | AICOMPUTE-27 |
 | M8 | Friction | Fixed (AICOMPUTE-28, this branch): no `prefers-reduced-motion` handling, so `amr-in`, `amr-pulse` and every transition played regardless of the OS setting | `globals.css` (`grep -c` returned 0) | A reduce block disables `amr-in`, `amr-pulse`, `animate-pulse` and transitions; fixed in `08d68b7` | AICOMPUTE-28 |
 | M9 | Blocker | Fixed (AICOMPUTE-29, this branch): no visible focus, 14 `outline-none`, 0 `focus-visible:`; inputs showed only a 1px border colour change, buttons and tabs the unstyled browser default | all panels; `AppShell.tsx` tabs | One shared accent `focus-visible` ring in `globals.css`, all 14 `outline-none` removed; fixed in `08d68b7` | AICOMPUTE-29 |
 | M10 | Friction | Fixed (AICOMPUTE-30, wave 2 `2b40ca2`): 12 unused `@theme inline` colour aliases (`--color-bg`, `--color-panel`, `--color-panel2`, `--color-line`, `--color-fg`, `--color-muted`, `--color-dim`, `--color-accent`, `--color-accent2`, `--color-good`, `--color-warn`, `--color-bad`; 0 uses) sat beside the `bg-[var(--...)]` house pattern: two naming systems for one palette | `globals.css:32` now holds only the font aliases | Done: the colour aliases were removed; `var()` in arbitrary values is the one pattern | AICOMPUTE-30 |
@@ -620,7 +616,7 @@ Lint-gate: `npx -y @google/design.md@0.4.0 lint apps/ai-model-router/DESIGN.md`,
 - Six `contrast-ratio` warnings cleared with the M7 fix: `components.card-header-subtitle`, `components.empty`, `components.nav-tab-hint`, `components.input-placeholder` and `components.table-header` reported 3.19:1 (#5c657d on #10131b) and `components.stat-label` reported 3.02:1 (#5c657d on #151925). At #7d87a1 every one of those pairs passes.
 - The remaining `contrast-ratio` warning is gone: `components.notification-count` now uses `#06070c` on `#ff6b7e` at 7.34:1.
 - The remaining warnings are `missing-primary` (no `primary` colour is declared; the code calls its brand colour `accent`, and this file keeps the code name on purpose, so the warning is accepted rather than fixed by renaming a token every component already uses) and `orphaned-tokens` for `border-hover` (defined in `globals.css` and used for the scrollbar thumb hover, but the linter only scans component references).
-- `token-summary` (info): 24 colours, 11 typography scales, 7 rounding levels, 12 spacing tokens, 42 components.
+- `token-summary` (info): 25 colours, 10 typography scales, 7 rounding levels, 12 spacing tokens, 42 components.
 
 The linter reads only the pairs declared in the front matter, so it does not see the composited translucent rows or the on-accent count bubble in the page body; those numbers come from the measured tables above.
 
