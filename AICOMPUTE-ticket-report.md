@@ -7,7 +7,7 @@ The AICOMPUTE project contains 8 tickets (AICOMPUTE-1 through AICOMPUTE-8) relat
 
 ## Ticket Details
 
-### AICOMPUTE-1: Phase 8 — Hardening and operations
+### AICOMPUTE-1: Phase 8: Hardening and operations
 - **State ID**: `789ba7b2-8ebb-4fc7-a6f0-f183d33e9273`
 - **Priority**: none
 - **Assignees**: None

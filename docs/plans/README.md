@@ -61,7 +61,7 @@ number that will be wrong within a week.
 
 Ordered by what unblocks production soonest, not by phase number.
 
-1. **Phase 2 auth** — the app currently has none. Everything else is moot if
+1. **Phase 2 auth**: the app currently has none. Everything else is moot if
    the instance is public, because the keys are in it.
 2. **Phase 1 tests** — the scoring engine and cost maths are pure functions with
    zero coverage. They are also the two places a silent wrong answer costs real

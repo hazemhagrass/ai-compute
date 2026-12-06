@@ -43,8 +43,7 @@ ai-computer/
 ├── scripts/
 │   ├── install.sh              # Symlink skills into ~/.hermes and ~/.claude
 │   ├── doctor.sh               # Verify all links resolve
-│   ├── gen-robot.py            # Generate each skill's unique robot SVG
-│   └── create-skill-issues.sh  # Batch-create skill tracking issues
+│   └── gen-robot.py            # Generate each skill's unique robot SVG
 └── docs/                       # Plans, operations guides, ADRs
 ```
 
