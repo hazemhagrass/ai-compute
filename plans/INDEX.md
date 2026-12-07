@@ -6,7 +6,7 @@ Newest first. Nothing is pruned.
 
 Ticketing route: this brain has no Plane tool; accepted plans are ticketed through a
 `beinno-plane` kanban card on board `ai-compute`.
-Sweep 2026-11-26: 3 plans awaiting-acceptance, 0 accepted, 0 tickets created.
+Sweep 2026-11-26: 4 plans awaiting-acceptance (the 2026-11-21, -24, -25 and -26 plans; 3 existed before this sweep), 0 accepted, 0 tickets created.
 
 | id | title | status | tickets | date |
 |---|---|---|---|---|

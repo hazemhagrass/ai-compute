@@ -72,7 +72,7 @@ The AICOMPUTE project contains 8 tickets (AICOMPUTE-1 through AICOMPUTE-8) relat
 2. **State IDs**: The tickets use different state IDs, though several share the same state ID (`1c4ca4fd-c3dc-479e-9a80-a5962d06a94c`)
 3. **Recent activity**: Tickets AICOMPUTE-4, AICOMPUTE-6, and AICOMPUTE-8 show updated timestamps in November 2026
 4. **Completion**: AICOMPUTE-8 has a completed timestamp and appears to be the only ticket completed so far
-5. **Mixed priorities**: Three tickets have high priority (AICOMPUTE-2, -3, -4), and four have medium priority
+5. **Mixed priorities**: Three tickets have high priority (AICOMPUTE-2, -3, -4), and four have medium priority, and one has none (AICOMPUTE-1)
 
 ## Related PRs
 
