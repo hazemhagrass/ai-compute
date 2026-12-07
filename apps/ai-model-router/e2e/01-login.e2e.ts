@@ -28,10 +28,10 @@ test.describe("login", () => {
     await page.getByRole("button", { name: "Set password" }).click();
     await expect(page).toHaveURL("/");
     await expect(
-      nav(page).getByRole("button", { name: /^Playground/ }),
+      nav(page).getByRole("tab", { name: /^Playground/ }),
     ).toBeVisible();
     await expect(
-      nav(page).getByRole("button", { name: /^Providers/ }),
+      nav(page).getByRole("tab", { name: /^Providers/ }),
     ).toBeVisible();
   });
 
@@ -54,7 +54,7 @@ test.describe("login", () => {
     await page.getByRole("button", { name: "Sign in" }).click();
     await expect(page).toHaveURL("/");
     await expect(
-      nav(page).getByRole("button", { name: /^Compare/ }),
+      nav(page).getByRole("tab", { name: /^Compare/ }),
     ).toBeVisible();
     await expect(page.getByRole("heading", { name: /AI Model Router/ })).toBeVisible();
   });
