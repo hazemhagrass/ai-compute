@@ -9,7 +9,7 @@ test.describe("playground", () => {
     page,
   }) => {
     await page.goto("/");
-    await nav(page).getByRole("button", { name: /^Playground/ }).click();
+    await nav(page).getByRole("tab", { name: /^Playground/ }).click();
 
     await page.getByLabel("Model", { exact: true }).selectOption({
       label: "mock-alpha",
