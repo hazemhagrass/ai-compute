@@ -43,8 +43,7 @@ ai-computer/
 ├── scripts/
 │   ├── install.sh              # Symlink skills into ~/.hermes and ~/.claude
 │   ├── doctor.sh               # Verify all links resolve
-│   ├── gen-robot.py            # Generate each skill's unique robot SVG
-│   └── create-skill-issues.sh  # Batch-create skill tracking issues
+│   └── gen-robot.py            # Generate each skill's unique robot SVG
 └── docs/                       # Plans, operations guides, ADRs
 ```
 
@@ -61,7 +60,7 @@ Example: [`skills/engineering/sql-optimization/SKILL.md`](skills/engineering/sql
 
 ## Skill categories
 
-98 skills across 19 categories. Each lives at `skills/<category>/<name>/` with a `SKILL.md`, a `README.md`, and its own
+100 skills across 20 categories. Each lives at `skills/<category>/<name>/` with a `SKILL.md`, a `README.md`, and its own
 generated robot. `skills/TAXONOMY.md` defines what belongs where.
 
 ### Ai (3 skills)
@@ -83,7 +82,15 @@ generated robot. `skills/TAXONOMY.md` defines what belongs where.
 - **[resume-storytelling](skills/career/resume-storytelling/)** Use when a resume reads as a job list, not a story.
 - **[salary-negotiation](skills/career/salary-negotiation/)** Use when negotiating a job offer or compensation.
 - **[video-resume](skills/career/video-resume/)** Use when an application wants a video introduction.
-- **[word-resume-optimizer](skills/career/word-resume-optimizer/)** Use when optimising a .
+- **[word-resume-optimizer](skills/career/word-resume-optimizer/)** Use when optimising a .docx resume for ATS parsers.
+
+### Content (5 skills)
+
+- **[podcast-production](skills/content/podcast-production/)** Use when producing a podcast episode.
+- **[social-media-scheduler](skills/content/social-media-scheduler/)** Use when planning or scheduling social posts.
+- **[subtitle-finder](skills/content/subtitle-finder/)** Use when finding subtitles for media you already have.
+- **[video-script-writer](skills/content/video-script-writer/)** Use when scripting a video.
+- **[youtube-seo-optimizer](skills/content/youtube-seo-optimizer/)** Use when publishing on YouTube.
 
 ### Data (5 skills)
 
@@ -104,19 +111,18 @@ generated robot. `skills/TAXONOMY.md` defines what belongs where.
 - **[docker-troubleshooting](skills/devops/docker-troubleshooting/)** Use when a container won't start or a build breaks.
 - **[kubernetes-debugging](skills/devops/kubernetes-debugging/)** Use when a pod won't start, stays pending, or crashes.
 
-### Devtools (9 skills)
+### Devtools (8 skills)
 
 - **[code-graph](skills/devtools/code-graph/)** Use when navigating a codebase too big to grep.
 - **[dotfiles-sync](skills/devtools/dotfiles-sync/)** Use when syncing dotfiles across machines.
 - **[env-doctor](skills/devtools/env-doctor/)** Use when a fresh clone breaks.
-- **[git-commit-writer](skills/devtools/git-commit-writer/)** Use when about to commit.
 - **[git-workflow](skills/devtools/git-workflow/)** Use when committing, branching, or fixing git state.
 - **[regex-builder](skills/devtools/regex-builder/)** Use when writing a regex.
 - **[repo-snippet-extractor](skills/devtools/repo-snippet-extractor/)** Use when a doc embeds code from a repo.
 - **[shell-history-alias-miner](skills/devtools/shell-history-alias-miner/)** Use when typing one long command repeatedly.
 - **[tmux-workspace](skills/devtools/tmux-workspace/)** Use when a terminal job must survive an SSH drop.
 
-### Engineering (14 skills)
+### Engineering (16 skills)
 
 - **[api-design](skills/engineering/api-design/)** Use when designing or changing an HTTP API.
 - **[api-integration](skills/engineering/api-integration/)** Use when integrating a third-party API.
@@ -124,12 +130,14 @@ generated robot. `skills/TAXONOMY.md` defines what belongs where.
 - **[code-review](skills/engineering/code-review/)** Use when reviewing a diff or pull request.
 - **[code-review-automation](skills/engineering/code-review-automation/)** Use when CI bots or AI reviewers comment on PRs.
 - **[code-review-checklist](skills/engineering/code-review-checklist/)** Use when reviewing a PR.
+- **[comment-removal](skills/engineering/comment-removal/)** Use when removing comments from a codebase en masse.
 - **[database-design](skills/engineering/database-design/)** Use when designing a schema or writing a migration.
 - **[debugging](skills/engineering/debugging/)** Use when chasing a bug or unexplained failure.
-- **[frontend-architecture](skills/engineering/frontend-architecture/)** Use when structuring a React or Next.
+- **[frontend-architecture](skills/engineering/frontend-architecture/)** Use when structuring a React or Next.js frontend.
 - **[performance-profiling](skills/engineering/performance-profiling/)** Use when something is slow.
 - **[refactoring](skills/engineering/refactoring/)** Use when restructuring existing code.
 - **[refactoring-safety-checks](skills/engineering/refactoring-safety-checks/)** Use when verifying a refactor did not change behaviour.
+- **[site-test](skills/engineering/site-test/)** Use when running a repeatable QA pass on a live site.
 - **[sql-optimization](skills/engineering/sql-optimization/)** Use when a query is slow.
 - **[test-strategy](skills/engineering/test-strategy/)** Use when writing tests or planning coverage.
 
@@ -158,10 +166,10 @@ generated robot. `skills/TAXONOMY.md` defines what belongs where.
 
 ### Meta (2 skills)
 
-- **[readme-generator](skills/meta/readme-generator/)** Use when a repo has no README or needs a refresh.
+- **[context-file-audit](skills/meta/context-file-audit/)** Use when auditing always-loaded agent context files.
 - **[skill-authoring](skills/meta/skill-authoring/)** Use when writing or editing an agent skill file.
 
-### Office (10 skills)
+### Office (8 skills)
 
 - **[excel-dashboards](skills/office/excel-dashboards/)** Use when building an Excel dashboard or KPI sheet.
 - **[excel-data-cleaning](skills/office/excel-data-cleaning/)** Use when cleaning a messy spreadsheet.
@@ -171,8 +179,6 @@ generated robot. `skills/TAXONOMY.md` defines what belongs where.
 - **[google-sheets-advanced](skills/office/google-sheets-advanced/)** Use when a Sheet is slow or QUERY misfires.
 - **[pivot-tables](skills/office/pivot-tables/)** Use when summarising data with a pivot table.
 - **[power-query-etl](skills/office/power-query-etl/)** Use when a Power Query refresh is slow or breaks.
-- **[powerpoint-automation](skills/office/powerpoint-automation/)** Use when generating a .
-- **[word-documents](skills/office/word-documents/)** Use when creating or editing .
 
 ### Presentation (1 skill)
 
@@ -185,7 +191,7 @@ generated robot. `skills/TAXONOMY.md` defines what belongs where.
 ### Research (8 skills)
 
 - **[academic-paper-writing](skills/research/academic-paper-writing/)** Use when writing or revising a paper for peer review.
-- **[citation-manager](skills/research/citation-manager/)** Use when managing a .
+- **[citation-manager](skills/research/citation-manager/)** Use when managing a .bib file or bibliography.
 - **[grant-proposal-writing](skills/research/grant-proposal-writing/)** Use when writing or revising a grant proposal.
 - **[literature-review](skills/research/literature-review/)** Use when reviewing literature on a topic.
 - **[research-data-analysis](skills/research/research-data-analysis/)** Use when analysing research data or testing a hypothesis.
@@ -201,23 +207,21 @@ generated robot. `skills/TAXONOMY.md` defines what belongs where.
 - **[secrets-management-audit](skills/security/secrets-management-audit/)** Use when auditing secrets.
 - **[security-audit](skills/security/security-audit/)** Use when auditing code for vulnerabilities.
 
-### Workflow (4 skills)
+### Workflow (5 skills)
 
 - **[autonomous-task](skills/workflow/autonomous-task/)** Use when a long task must proceed uninterrupted.
 - **[grill-me](skills/workflow/grill-me/)** Use when stress-testing a plan or design.
+- **[meeting-facilitation](skills/workflow/meeting-facilitation/)** Use when running a meeting.
 - **[planning](skills/workflow/planning/)** Use when making or updating an engineering plan.
 - **[spec-first-development](skills/workflow/spec-first-development/)** Use when building a feature from scratch.
 
-### Writing (8 skills)
+### Writing (5 skills)
 
 - **[blog-post-writer](skills/writing/blog-post-writer/)** Use when writing a blog post.
+- **[copywriting-formulas](skills/writing/copywriting-formulas/)** Use when writing persuasive copy that must convert.
 - **[newsletter-writer](skills/writing/newsletter-writer/)** Use when writing or reviewing an email newsletter issue.
-- **[podcast-production](skills/writing/podcast-production/)** Use when producing a podcast episode.
 - **[review-comment-phrasing](skills/writing/review-comment-phrasing/)** Use when phrasing review feedback.
-- **[social-media-scheduler](skills/writing/social-media-scheduler/)** Use when planning or scheduling social posts.
 - **[technical-writing](skills/writing/technical-writing/)** Use when writing docs, a README, or a changelog.
-- **[video-script-writer](skills/writing/video-script-writer/)** Use when scripting a video.
-- **[youtube-seo-optimizer](skills/writing/youtube-seo-optimizer/)** Use when publishing on YouTube.
 
 ## Quick start
 

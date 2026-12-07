@@ -4,12 +4,14 @@ Engineering trackers: what is actually built, and what is left.
 
 ## How this works
 
-**Phases live here as markdown. Tickets live as GitHub issues.**
+**Phases live here as markdown. Tickets live in Plane (plane.beinno.com).**
 
 A phase file is a checklist with one row per ticket, and each row links to its
-issue. The issue is the only place a ticket's detail, discussion, and status
-live, so there is exactly one source of truth per ticket and nothing to keep in
-sync by hand.
+Plane ticket ID. Plane is the only place a ticket's detail, discussion, and
+status live, so there is exactly one source of truth per ticket and nothing to
+keep in sync by hand. GitHub is for code only (branches, commits, PRs, reviews,
+CI, releases); do not create, edit, or mirror GitHub issues or GitHub Projects
+items.
 
 ```
 docs/plans/
@@ -19,16 +21,8 @@ docs/plans/
   ...
 ```
 
-Progress numbers are **derived, never typed**. Run:
-
-```bash
-node scripts/sync-plans.mjs          # dry run, prints what would change
-node scripts/sync-plans.mjs --write  # rewrite the tracker blocks
-```
-
-It reads live issue state from the GitHub API, so a closed issue flips its
-checkbox automatically. A number typed by hand is a number that will be wrong
-within a week.
+Progress numbers are **derived, never typed**. A number typed by hand is a
+number that will be wrong within a week.
 
 ## Rules that are not negotiable
 
@@ -40,10 +34,12 @@ within a week.
 3. **Every row carries its reasoning, not just a label.** Name the trap, the
    file that has to change, the thing that will bite. A row another agent can
    pick up cold is the only kind worth writing.
-4. **A product decision is written as a decision, not quietly implemented.**
-   Mark it, state the tradeoff, leave it for a human.
+4. **A product decision is written as a decision, not quietly implemented.** Mark
+   it, state the tradeoff, leave it for a human.
 5. **`- [~]` means partially landed.** It counts as not done everywhere, and is
    reported separately, so honesty does not cost visibility.
+6. **Tickets are created, updated, and closed in Plane only.** Never mirror
+   ticket state to GitHub issues or GitHub Projects. GitHub is for code.
 
 ## All plans
 
@@ -65,9 +61,8 @@ within a week.
 
 Ordered by what unblocks production soonest, not by phase number.
 
-1. **Phase 2 auth** ([#issue](https://github.com/hazemhagrass/ai-compute/labels/phase-2-security)) —
-   the app currently has none. Everything else is moot if the instance is
-   public, because the keys are in it.
+1. **Phase 2 auth**: the app currently has none. Everything else is moot if
+   the instance is public, because the keys are in it.
 2. **Phase 1 tests** — the scoring engine and cost maths are pure functions with
    zero coverage. They are also the two places a silent wrong answer costs real
    money.
