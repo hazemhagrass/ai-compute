@@ -1,0 +1,23 @@
+# Owner for security-sensitive and release-critical paths.
+# The first matching pattern wins for each file, so the broad rules come first.
+
+/.github/ @hazemhagrass
+/scripts/github/ @hazemhagrass
+
+# Auth, crypto, secrets and request-gating code in the router app.
+/apps/ai-model-router/src/lib/auth*.ts @hazemhagrass
+/apps/ai-model-router/src/lib/crypto.ts @hazemhagrass
+/apps/ai-model-router/src/lib/login-rate-limit.ts @hazemhagrass
+/apps/ai-model-router/src/lib/security-headers.ts @hazemhagrass
+/apps/ai-model-router/src/lib/url-guard.ts @hazemhagrass
+/apps/ai-model-router/src/lib/provider-keys.ts @hazemhagrass
+/apps/ai-model-router/src/lib/db.ts @hazemhagrass
+/apps/ai-model-router/src/lib/backup*.ts @hazemhagrass
+/apps/ai-model-router/src/lib/restore.ts @hazemhagrass
+/apps/ai-model-router/src/lib/rotate.ts @hazemhagrass
+/apps/ai-model-router/src/middleware.ts @hazemhagrass
+/apps/ai-model-router/src/app/login/ @hazemhagrass
+
+# Deployment.
+/Dockerfile @hazemhagrass
+/docker-compose.yml @hazemhagrass
