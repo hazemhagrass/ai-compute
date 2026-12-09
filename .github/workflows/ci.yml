@@ -7,9 +7,68 @@ on:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Cancel superseded PR runs only. Pushes to main always run to completion.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Decides whether a pull request touches code. Docs-only PRs skip the
+  # expensive router jobs; pushes to main always run them.
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+      contents: read
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+    steps:
+      - id: filter
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            code:
+              - '!**/*.md'
+              - '!docs/**'
+              - '!plans/**'
+          predicate-quantifier: every
+
+  gate:
+    name: gate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/ai-model-router
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: apps/ai-model-router/pnpm-lock.yaml
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Test
+        run: pnpm test
+
+      # Non-blocking until GHSA for source-map-js (via next>postcss, patched >=1.2.2) is fixed by a Dependabot bump; then remove continue-on-error.
+      - name: Audit production dependencies
+        continue-on-error: true
+        run: pnpm audit --audit-level high --prod
+
   skills:
     name: skill library
     runs-on: ubuntu-latest
@@ -42,6 +101,8 @@ jobs:
 
   router:
     name: ai-model-router
+    needs: [gate, changes]
+    if: github.event_name != 'pull_request' || needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -83,6 +144,8 @@ jobs:
 
   router-e2e:
     name: ai-model-router e2e
+    needs: [gate, changes]
+    if: github.event_name != 'pull_request' || needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
