@@ -58,7 +58,7 @@ if [[ "${MODE}" == "--dry-run" ]]; then
 fi
 
 NAME="$(jq -r '.name' "${PAYLOAD}")"
-EXISTING_ID="$(gh api "repos/${REPO}/rulesets" --jq ".[] | select(.name == \"${NAME}\") | .id" | head -n 1)"
+EXISTING_ID="$(gh api "repos/${REPO}/rulesets" | jq -r --arg name "${NAME}" '.[] | select(.name == $name) | .id' | head -n 1)"
 
 if [[ -n "${EXISTING_ID}" ]]; then
   echo "updating ruleset ${NAME} (id ${EXISTING_ID}) on ${REPO}"
