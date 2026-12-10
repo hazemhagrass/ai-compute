@@ -33,6 +33,8 @@ pnpm build
 pnpm start -p 3000
 ```
 
+- `GET /api/health` is public and returns `{status, service, version}` for liveness checks. `GET /api/health/providers` is the authenticated provider and pricing report (401 without a session).
+
 Open `http://localhost:3000`, set a password (12+ chars). The **Hermes** tab is the default landing tab — pick a profile, add a provider, and configure tiers there. Use the **Router** tab and the rest for the standalone task-based recommender/chat/cost tooling.
 
 By default this app manages the Hermes install at `~/.hermes` (override with `HERMES_HOME`). It must run on the same machine as that Hermes install — it edits `config.yaml` and `.env` files on disk and reads `state.db` directly; there is no remote Hermes API involved.
