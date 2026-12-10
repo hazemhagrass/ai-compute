@@ -1,5 +1,5 @@
 # Owner for security-sensitive and release-critical paths.
-# The first matching pattern wins for each file, so the broad rules come first.
+# GitHub applies the last matching pattern for each file, so the specific rules come last.
 
 /.github/ @hazemhagrass
 /scripts/github/ @hazemhagrass
