@@ -68,8 +68,8 @@ export function tempDir(prefix: string): string {
   return mkdtempSync(join(tmpdir(), prefix));
 }
 
-// Scope lookups to the tab bar; panel content reuses similar button names
-// (for example "Providers & keys" in the Hermes panel).
+// Scope lookups to the app section tablist; panel content reuses similar
+// button names (for example "Providers & keys" in the Hermes panel).
 export function nav(page: import("@playwright/test").Page) {
-  return page.getByRole("navigation");
+  return page.getByRole("tablist", { name: "App sections" });
 }

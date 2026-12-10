@@ -16,7 +16,7 @@ test.describe("provider keys", () => {
     page,
   }) => {
     await page.goto("/");
-    await nav(page).getByRole("button", { name: /^Providers/ }).click();
+    await nav(page).getByRole("tab", { name: /^Providers/ }).click();
     await page.getByRole("button", { name: "+ Add provider" }).click();
 
     await page.getByLabel("Display name").fill("Mock Provider");

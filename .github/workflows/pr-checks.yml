@@ -1,0 +1,58 @@
+name: PR checks
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  pull-requests: read
+  contents: read
+
+concurrency:
+  group: pr-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pr-checks:
+    name: pr-checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            // The title is read from the event payload, never interpolated
+            // into this script, so a crafted title cannot inject code.
+            const title = context.payload.pull_request.title;
+            const titleRe = /^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([\w./-]+\))?!?: .+/;
+            if (!titleRe.test(title)) {
+              core.setFailed(`PR title must follow Conventional Commits, e.g. "fix(router): handle empty key". Got: "${title}"`);
+              return;
+            }
+
+            const excludedExact = new Set(['pnpm-lock.yaml', 'package-lock.json', 'yarn.lock']);
+            const excludedGlobs = [
+              /^\.claude-plugin\//,
+              /^skills\/.*\/assets\/robot\.svg$/,
+              /^skills\/MANIFEST\.json$/,
+            ];
+            const isExcluded = (f) =>
+              excludedExact.has(f.split('/').pop()) || excludedGlobs.some((re) => re.test(f));
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.payload.pull_request.number,
+              per_page: 100,
+            });
+            let changed = 0;
+            for (const f of files) {
+              if (isExcluded(f.filename)) continue;
+              changed += f.additions + f.deletions;
+            }
+            const labels = (context.payload.pull_request.labels || []).map((l) => l.name);
+            const LIMIT = 400;
+            if (changed > LIMIT && !labels.includes('large-pr')) {
+              core.setFailed(`PR changes ${changed} lines (limit ${LIMIT}). Split it, or add the "large-pr" label with a reason.`);
+              return;
+            }
+            core.info(`title ok; ${changed} changed lines counted (limit ${LIMIT})`);
