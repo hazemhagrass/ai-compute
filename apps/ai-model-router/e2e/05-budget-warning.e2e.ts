@@ -15,7 +15,7 @@ test.describe("budget warning", () => {
 
     // Price mock-alpha at $400 / 1M output tokens so one stubbed call (100
     // output tokens) costs $0.04 against the budget.
-    await nav(page).getByRole("button", { name: /^Models/ }).click();
+    await nav(page).getByRole("tab", { name: /^Models/ }).click();
     await page
       .getByPlaceholder("Filter models, providers, tags…")
       .fill("mock-alpha");
@@ -26,7 +26,7 @@ test.describe("budget warning", () => {
     await expect(page.getByText("Model saved")).toBeVisible();
 
     // A $0.05 daily budget: the first call uses 80% of it.
-    await nav(page).getByRole("button", { name: /^Settings/ }).click();
+    await nav(page).getByRole("tab", { name: /^Settings/ }).click();
     await page.getByLabel("Budget label").fill("e2e smoke");
     await page.getByLabel("Budget period").selectOption("daily");
     await page.getByLabel("Budget limit in dollars").fill("0.05");
@@ -37,7 +37,7 @@ test.describe("budget warning", () => {
     await expect(budgetRow).toBeVisible();
 
     // First call: $0.04 of $0.05 spent, no warning yet.
-    await nav(page).getByRole("button", { name: /^Playground/ }).click();
+    await nav(page).getByRole("tab", { name: /^Playground/ }).click();
     await page
       .getByLabel("Model", { exact: true })
       .selectOption({ label: "mock-alpha" });
@@ -58,7 +58,7 @@ test.describe("budget warning", () => {
     // Cleanup: drop the budget and confirm the empty state returns. The
     // delete asks for a window.confirm, which Playwright auto-dismisses,
     // so accept it explicitly like a user would.
-    await nav(page).getByRole("button", { name: /^Settings/ }).click();
+    await nav(page).getByRole("tab", { name: /^Settings/ }).click();
     page.once("dialog", (dialog) => dialog.accept());
     await page
       .getByRole("row")

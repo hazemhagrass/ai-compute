@@ -83,7 +83,8 @@ jobs:
 
   router-e2e:
     name: ai-model-router e2e
-    runs-on: ubuntu-latest
+    # Pinned: playwright install --with-deps fails on ubuntu-26.04 (apt packages missing).
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: apps/ai-model-router

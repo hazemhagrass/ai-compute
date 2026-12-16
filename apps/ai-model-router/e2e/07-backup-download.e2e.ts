@@ -29,7 +29,7 @@ test.describe("config backup download", () => {
     page,
   }) => {
     await page.goto("/");
-    await nav(page).getByRole("button", { name: /^Providers/ }).click();
+    await nav(page).getByRole("tab", { name: /^Providers/ }).click();
 
     const [download] = await Promise.all([
       page.waitForEvent("download"),

@@ -9,7 +9,7 @@ test.describe("compare", () => {
     page,
   }) => {
     await page.goto("/");
-    await nav(page).getByRole("button", { name: /^Compare/ }).click();
+    await nav(page).getByRole("tab", { name: /^Compare/ }).click();
 
     await page
       .getByLabel("Model A", { exact: true })
