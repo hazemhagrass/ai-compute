@@ -17,7 +17,7 @@ export default function HealthPanel({
   const [error, setError] = useState<string | null>(null);
 
   const probe = useCallback(async () => {
-    const res = await api<HealthReport>("/api/health");
+    const res = await api<HealthReport>("/api/health/providers");
     setReport(res);
     setError(null);
   }, []);

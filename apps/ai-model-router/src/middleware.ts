@@ -5,7 +5,11 @@ import { SESSION_COOKIE } from "@/lib/auth-shared";
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  if (pathname.startsWith("/api/auth") || pathname === "/login") {
+  if (
+    pathname.startsWith("/api/auth") ||
+    pathname === "/login" ||
+    pathname === "/api/health"
+  ) {
     return NextResponse.next();
   }
 

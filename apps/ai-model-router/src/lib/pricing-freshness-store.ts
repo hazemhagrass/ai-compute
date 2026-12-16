@@ -11,7 +11,7 @@ const FRESHNESS_MAX_SOURCES = 50;
 /**
  * The catalog cache timestamp under CATALOG_TS_KEY is the same value
  * /api/pricing reports as cachedAt. Keeping the "openrouter" record in
- * step with it makes the badge, /api/health and /api/export agree on one
+ * step with it makes the badge, /api/health/providers and /api/export agree on one
  * truth instead of two clocks.
  */
 export const CATALOG_SOURCE = "openrouter";
