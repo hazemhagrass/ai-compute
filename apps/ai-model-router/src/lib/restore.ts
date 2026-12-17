@@ -62,6 +62,9 @@ export function restoreBackup(
   srcDir: string,
   opts: RestoreOptions = {},
 ): RestoreResult {
+  if (process.env.AI_MODEL_ROUTER_DATABASE_URL && !opts.destDbPath) {
+    throw new RestoreError("SQLite restore is unavailable with the PostgreSQL backend");
+  }
   const destDbPath = opts.destDbPath ?? DB_PATH;
   const srcDbFile = path.join(srcDir, "router.db");
   if (!fs.existsSync(srcDbFile)) {

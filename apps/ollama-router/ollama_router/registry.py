@@ -15,6 +15,7 @@ number that hides it.
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import statistics
 import time
@@ -98,6 +99,13 @@ class Registry:
 
     def __init__(self, path: str | Path = ":memory:") -> None:
         self.path = str(path)
+        backend = os.environ.get("OLLAMA_ROUTER_BACKEND", "sqlite")
+        if backend == "postgres":
+            from .postgres import Connection
+            self._conn = Connection(ephemeral=self.path == ":memory:")
+            return
+        if backend != "sqlite":
+            raise ValueError(f"unknown registry backend: {backend}")
         if self.path != ":memory:":
             Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         self._conn = sqlite3.connect(self.path, check_same_thread=False)

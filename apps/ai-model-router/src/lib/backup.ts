@@ -44,6 +44,9 @@ export async function createBackup(
   destDir: string,
   opts: BackupOptions = {},
 ): Promise<BackupResult> {
+  if (process.env.AI_MODEL_ROUTER_DATABASE_URL && !opts.srcDbPath) {
+    throw new Error("SQLite backup is unavailable with the PostgreSQL backend");
+  }
   const srcDbPath = opts.srcDbPath ?? DB_PATH;
   if (!fs.existsSync(srcDbPath)) {
     throw new Error(`database not found at ${srcDbPath}`);

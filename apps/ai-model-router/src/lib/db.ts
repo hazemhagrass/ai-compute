@@ -5,11 +5,20 @@ import Database from "better-sqlite3";
 
 import { DATA_DIR, DB_PATH } from "./paths";
 import { seedProviders, seedTasks } from "./seed";
+import { openPostgresDb } from "./postgres-db";
 
 let db: Database.Database | null = null;
 
 export function getDb(): Database.Database {
   if (db) return db;
+
+  const postgresUrl = process.env.AI_MODEL_ROUTER_DATABASE_URL;
+  if (postgresUrl) {
+    db = openPostgresDb(postgresUrl);
+    migrate(db);
+    seed(db);
+    return db;
+  }
 
   fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
   fs.mkdirSync(DATA_DIR, { recursive: true });
