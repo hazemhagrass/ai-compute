@@ -1,117 +1,39 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
-import type { PricingFreshnessRecord } from "@/lib/pricing-freshness";
+import packageJson from "../../../../package.json";
 
-const freshnessRecords: PricingFreshnessRecord[] = [];
+const requireAuth = vi.fn(async () => null);
 
 vi.mock("@/lib/auth", () => ({
-  requireAuth: async () => null,
-}));
-
-vi.mock("@/lib/health", () => ({
-  checkAllProviders: async () => ({
-    checkedAt: "2026-01-01T00:00:00.000Z",
-    durationMs: 5,
-    okCount: 1,
-    total: 1,
-    results: [
-      {
-        id: 1,
-        name: "Provider One",
-        ok: true,
-        latencyMs: 12,
-        modelCount: 3,
-        status: 200,
-        error: null,
-        keyAudit: null,
-      },
-    ],
-  }),
-}));
-
-vi.mock("@/lib/pricing-freshness-store", () => ({
-  getPricingFreshnessRecords: () => freshnessRecords,
+  requireAuth: () => requireAuth(),
 }));
 
 const route = await import("@/app/api/health/route");
 
-const DAY = 24 * 60 * 60 * 1000;
+describe("GET /api/health (public liveness)", () => {
+  it("returns 200 JSON with exactly status, service and version", async () => {
+    const res = route.GET();
 
-beforeEach(() => {
-  freshnessRecords.length = 0;
-});
-
-async function getJson(): Promise<{
-  checkedAt: string;
-  okCount: number;
-  total: number;
-  results: unknown[];
-  pricing: {
-    oldestAgeDays: number | null;
-    oldestSource: string | null;
-    missing: string[];
-  };
-}> {
-  const res = await route.GET();
-  expect(res.status).toBe(200);
-  return (await res.json()) as Awaited<ReturnType<typeof getJson>>;
-}
-
-describe("GET /api/health pricing freshness", () => {
-  it("adds the oldest table age next to the untouched provider report", async () => {
-    freshnessRecords.push(
-      { source: "openrouter", fetchedAt: Date.now() - 3 * DAY },
-      { source: "openrouter-tuning", fetchedAt: Date.now() - 9 * DAY },
-    );
-
-    const body = await getJson();
-
-    expect(body.checkedAt).toBe("2026-01-01T00:00:00.000Z");
-    expect(body.okCount).toBe(1);
-    expect(body.total).toBe(1);
-    expect(body.results).toHaveLength(1);
-    expect(body.pricing).toEqual({
-      oldestAgeDays: 9,
-      oldestSource: "openrouter-tuning",
-      missing: [],
-    });
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toContain("application/json");
+    const body = (await res.json()) as Record<string, unknown>;
+    expect(Object.keys(body).sort()).toEqual(["service", "status", "version"]);
+    expect(body.status).toBe("ok");
+    expect(body.service).toBe("ai-model-router-test");
+    expect(body.version).toBe(packageJson.version);
   });
 
-  it("reports sources with a missing table in the red bucket", async () => {
-    freshnessRecords.push(
-      { source: "openrouter", fetchedAt: Date.now() },
-      { source: "broken-feed", fetchedAt: null },
-      { source: "legacy-feed", fetchedAt: 0 },
-    );
+  it("sends Cache-Control: no-store", () => {
+    const res = route.GET();
 
-    const body = await getJson();
-
-    expect(body.pricing).toEqual({
-      oldestAgeDays: 0,
-      oldestSource: "openrouter",
-      missing: ["broken-feed", "legacy-feed"],
-    });
+    expect(res.headers.get("cache-control")).toBe("no-store");
   });
 
-  it("reports all-null pricing when no freshness records exist", async () => {
-    const body = await getJson();
+  it("does not call requireAuth", () => {
+    requireAuth.mockClear();
 
-    expect(body.pricing).toEqual({
-      oldestAgeDays: null,
-      oldestSource: null,
-      missing: [],
-    });
-  });
+    route.GET();
 
-  it("reports a null oldest age when every table is missing", async () => {
-    freshnessRecords.push({ source: "gone", fetchedAt: null });
-
-    const body = await getJson();
-
-    expect(body.pricing).toEqual({
-      oldestAgeDays: null,
-      oldestSource: null,
-      missing: ["gone"],
-    });
+    expect(requireAuth).not.toHaveBeenCalled();
   });
 });
